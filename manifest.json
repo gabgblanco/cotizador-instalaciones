@@ -1,0 +1,19 @@
+{
+  "name": "Cotizador de Jaime Zerpa",
+  "short_name": "Cotizador JZ",
+  "description": "Cotizador de Jaime Zerpa — App basada en tarjetas para calcular mano de obra día por día, herramientas, vehículo, viáticos y hospedaje.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eaeef5",
+  "theme_color": "#1e3a8a",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
