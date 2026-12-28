@@ -1,12 +1,12 @@
 {
-  "name": "Cotizador de Jaime Zerpa",
-  "short_name": "Cotizador JZ",
-  "description": "Cotizador de Jaime Zerpa — App basada en tarjetas para calcular mano de obra día por día, herramientas, vehículo, viáticos y hospedaje.",
+  "name": "Cotizador de Instalaciones",
+  "short_name": "Cotizador Inst.",
+  "description": "Cotizador de Instalaciones — Guía paso a paso desde cero para cotizar actividades, movilización/desmovilización foránea, equipos, vehículo, viáticos y hospedaje.",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#eaeef5",
-  "theme_color": "#1e3a8a",
+  "theme_color": "#0f294a",
   "lang": "es",
   "icons": [
     {

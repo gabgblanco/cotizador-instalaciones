@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="theme-color" content="#0f294a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Cotizador JZ" />
+  <meta name="apple-mobile-web-app-title" content="Cotizador Inst." />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>Cotizador de Jaime Zerpa</title>
+  <title>Cotizador de Instalaciones</title>
   <style>
     :root {
       --canvas: #eaeef5;
@@ -22,40 +22,30 @@
       --ink-2: #334155;
       --muted: #64748b;
 
-      /* Category Palette (Card-based UI color coding) */
+      --navy: #0f294a;
       --indigo: #4338ca;
-      --indigo-dark: #1e3a8a;
       --indigo-soft: #eef2ff;
-
       --blue: #0284c7;
       --blue-soft: #e0f2fe;
-
       --orange: #ea580c;
       --orange-soft: #fff7ed;
-
       --purple: #7c3aed;
       --purple-soft: #f5f3ff;
-
       --teal: #0d9488;
       --teal-soft: #f0fdfa;
-
       --green: #059669;
       --green-soft: #ecfdf5;
-
       --amber: #d97706;
       --amber-soft: #fffbeb;
-
       --rose: #e11d48;
       --rose-soft: #fff1f2;
-
       --wa: #16a34a;
 
       --r-card: 18px;
       --r-tile: 14px;
       --r-input: 11px;
       --shadow-card: 0 3px 10px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-tile: 0 2px 6px rgba(15, 23, 42, 0.06);
-      --nav-h: 68px;
+      --footer-h: 72px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -65,14 +55,13 @@
       color: var(--ink);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 14.5px;
-      line-height: 1.4;
+      line-height: 1.42;
       -webkit-font-smoothing: antialiased;
       min-height: 100%;
     }
 
     .num { font-variant-numeric: tabular-nums; }
 
-    /* Shell */
     .app-shell {
       max-width: 540px;
       min-height: 100vh;
@@ -80,21 +69,21 @@
       background: var(--canvas);
       position: relative;
       box-shadow: 0 0 36px rgba(15, 23, 42, 0.14);
-      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 22px);
+      padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom) + 24px);
     }
 
-    /* Colorful Top Header */
+    /* Sticky Top Header */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      background: linear-gradient(135deg, #0f294a 0%, #1d4ed8 100%);
       color: #fff;
-      padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
-      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.25);
+      padding: calc(11px + env(safe-area-inset-top)) 14px 12px;
+      box-shadow: 0 4px 14px rgba(15, 41, 74, 0.24);
     }
 
-    .top-bar-row {
+    .top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -104,47 +93,36 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.26);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .brand h1 {
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      line-height: 1.15;
-    }
+    .brand h1 { font-size: 15.5px; font-weight: 800; line-height: 1.15; }
+    .brand span { font-size: 11px; color: #bfdbfe; display: block; }
 
-    .brand span {
-      font-size: 11px;
-      color: #bfdbfe;
-      display: block;
-      font-weight: 500;
-    }
-
-    .live-total-card {
-      background: #ffffff;
-      color: var(--ink);
-      border-radius: 13px;
-      padding: 5px 12px;
+    .live-total {
+      background: #fff;
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 4px 11px;
       text-align: right;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
     }
-    .live-total-card small {
+    .live-total small {
       display: block;
       font-size: 9.5px;
       text-transform: uppercase;
@@ -152,84 +130,136 @@
       color: var(--green);
       font-weight: 800;
     }
-    .live-total-card strong {
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--indigo-dark);
-    }
+    .live-total strong { font-size: 17px; font-weight: 900; }
 
-    .top-pills {
+    /* Utility Bar inside Top Header */
+    .top-tools {
       display: flex;
-      gap: 7px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       margin-top: 10px;
-      overflow-x: auto;
-      scrollbar-width: none;
     }
-    .top-pills::-webkit-scrollbar { display: none; }
 
-    .top-pill-btn {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+    .top-tools-left { display: flex; gap: 6px; }
+
+    .tool-pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
       color: #fff;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       white-space: nowrap;
-      cursor: pointer;
     }
-    .top-pill-btn:active { background: rgba(255, 255, 255, 0.28); }
+    .tool-pill.active { background: #fff; color: var(--navy); border-color: #fff; }
 
-    /* Content */
-    .content { padding: 14px 12px 12px; }
-    .view { display: none; }
-    .view.active { display: block; }
+    /* Stepper Progress Bar */
+    .stepper-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px 12px;
+    }
 
-    /* 4-Tile Scannable Dashboard Strip (Card-Based UI centerpiece) */
-    .kpi-board {
+    .step-track {
+      height: 5px;
+      background: var(--canvas);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .step-track-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #4338ca);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .steps-pills {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
     }
 
-    @media (max-width: 390px) {
-      .kpi-board { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .kpi-tile {
-      background: var(--surface);
-      border-radius: var(--r-tile);
-      padding: 10px 9px;
-      box-shadow: var(--shadow-tile);
-      border-top: 4px solid var(--blue);
+    .step-pill {
+      border: none;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 6px 2px;
+      text-align: center;
       cursor: pointer;
-      transition: transform 0.1s;
+      font-family: inherit;
+      transition: all 0.15s;
     }
-    .kpi-tile:active { transform: scale(0.97); }
-    .kpi-tile.t-blue { border-top-color: var(--blue); }
-    .kpi-tile.t-orange { border-top-color: var(--orange); }
-    .kpi-tile.t-purple { border-top-color: var(--purple); }
-    .kpi-tile.t-teal { border-top-color: var(--teal); }
 
-    .kpi-tile-lbl {
+    .step-pill .sp-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .step-pill .sp-lbl {
+      display: block;
       font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step-pill.active { background: var(--indigo-soft); }
+    .step-pill.active .sp-num { background: var(--indigo); color: #fff; }
+    .step-pill.active .sp-lbl { color: var(--indigo); }
+
+    .step-pill.done .sp-num { background: var(--green); color: #fff; }
+    .step-pill.done .sp-lbl { color: var(--ink-2); }
+
+    /* Main Content */
+    .content { padding: 14px 12px 12px; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* Step Intro Banner */
+    .step-intro {
+      margin: 2px 4px 14px;
+    }
+    .step-intro .kicker {
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--muted);
-      display: block;
+      letter-spacing: 0.05em;
+      color: var(--indigo);
     }
-    .kpi-tile-val {
-      font-size: 15px;
+    .step-intro h2 {
+      font-size: 19px;
       font-weight: 900;
+      letter-spacing: -0.02em;
       color: var(--ink);
       margin-top: 2px;
-      display: block;
+    }
+    .step-intro p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
-    /* Color-Coded Independent Cards */
+    /* Color-Coded Cards */
     .card {
       background: var(--surface);
       border-radius: var(--r-card);
@@ -238,15 +268,14 @@
       overflow: hidden;
       border-top: 5px solid var(--indigo);
     }
-
     .card.c-indigo { border-top-color: var(--indigo); }
     .card.c-blue { border-top-color: var(--blue); }
     .card.c-orange { border-top-color: var(--orange); }
     .card.c-purple { border-top-color: var(--purple); }
     .card.c-teal { border-top-color: var(--teal); }
     .card.c-green { border-top-color: var(--green); }
-    .card.c-rose { border-top-color: var(--rose); }
     .card.c-amber { border-top-color: var(--amber); }
+    .card.c-rose { border-top-color: var(--rose); }
 
     .card-head {
       padding: 12px 15px;
@@ -256,15 +285,14 @@
       gap: 10px;
       border-bottom: 1px solid #eef2f7;
     }
-
     .card.c-indigo .card-head { background: var(--indigo-soft); }
     .card.c-blue .card-head { background: var(--blue-soft); }
     .card.c-orange .card-head { background: var(--orange-soft); }
     .card.c-purple .card-head { background: var(--purple-soft); }
     .card.c-teal .card-head { background: var(--teal-soft); }
     .card.c-green .card-head { background: var(--green-soft); }
-    .card.c-rose .card-head { background: var(--rose-soft); }
     .card.c-amber .card-head { background: var(--amber-soft); }
+    .card.c-rose .card-head { background: var(--rose-soft); }
 
     .card-title {
       font-size: 14.5px;
@@ -275,27 +303,8 @@
       gap: 8px;
     }
 
-    .cat-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .dot-indigo { background: var(--indigo); }
-    .dot-blue { background: var(--blue); }
-    .dot-orange { background: var(--orange); }
-    .dot-purple { background: var(--purple); }
-    .dot-teal { background: var(--teal); }
-    .dot-green { background: var(--green); }
-    .dot-rose { background: var(--rose); }
-    .dot-amber { background: var(--amber); }
-
-    .card-total-tag {
-      font-size: 14px;
+    .card-tag {
+      font-size: 13.5px;
       font-weight: 900;
       padding: 4px 10px;
       border-radius: 999px;
@@ -305,33 +314,57 @@
     }
 
     .card-body { padding: 15px; }
-
     .hint { font-size: 12px; color: var(--muted); }
 
-    /* Section Header */
-    .board-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 14px 4px 10px;
-    }
-    .board-header h2 {
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-2);
-    }
-    .board-badge {
-      background: var(--indigo);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
+    /* Location Choice Big Cards (Step 1) */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
     }
 
-    /* Form Controls */
+    .choice-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--r-tile);
+      padding: 14px 12px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .choice-card .cc-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      background: #e2e8f0;
+      color: var(--ink-2);
+    }
+
+    .choice-card strong { display: block; font-size: 14px; color: var(--ink); }
+    .choice-card span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+
+    .choice-card.selected-local {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.16);
+    }
+    .choice-card.selected-local .cc-ico { background: var(--blue); color: #fff; }
+
+    .choice-card.selected-foraneo {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.18);
+    }
+    .choice-card.selected-foraneo .cc-ico { background: var(--amber); color: #fff; }
+
+    /* Form Inputs */
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
     .field:last-child { margin-bottom: 0; }
     .field label { font-size: 12px; font-weight: 700; color: var(--ink-2); }
@@ -366,8 +399,8 @@
     input[type="number"] { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
     textarea { min-height: 74px; resize: vertical; }
 
-    /* Segmented */
-    .seg-control {
+    /* Segmented Controls */
+    .seg {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
@@ -375,10 +408,10 @@
       padding: 4px;
       border-radius: 12px;
     }
-    .seg-control.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg.cols-4 { grid-template-columns: repeat(4, 1fr); }
 
     .seg-btn {
-      min-height: 38px;
+      min-height: 36px;
       border: none;
       border-radius: 9px;
       background: transparent;
@@ -387,16 +420,12 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      padding: 6px;
+      padding: 5px 6px;
     }
-    .seg-btn.active {
-      background: var(--indigo);
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(67, 56, 202, 0.25);
-    }
-    .seg-btn.active.amber { background: var(--amber); box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25); }
-    .seg-btn.active.blue { background: var(--blue); box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25); }
-    .seg-btn.active.purple { background: var(--purple); box-shadow: 0 2px 6px rgba(124, 58, 237, 0.25); }
+    .seg-btn.active { background: var(--indigo); color: #fff; box-shadow: 0 2px 6px rgba(67, 56, 202, 0.22); }
+    .seg-btn.active.amber { background: var(--amber); box-shadow: 0 2px 6px rgba(217, 119, 6, 0.24); }
+    .seg-btn.active.blue { background: var(--blue); box-shadow: 0 2px 6px rgba(2, 132, 199, 0.24); }
+    .seg-btn.active.purple { background: var(--purple); box-shadow: 0 2px 6px rgba(124, 58, 237, 0.24); }
 
     /* Buttons */
     .btn {
@@ -412,20 +441,20 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: transform 0.08s, opacity 0.15s;
+      transition: transform 0.08s;
     }
     .btn:active { transform: scale(0.98); }
     .btn-block { width: 100%; }
     .btn-indigo { background: var(--indigo); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
-    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
     .btn-wa { background: var(--wa); color: #fff; }
     .btn-outline { background: #fff; color: var(--ink); border-color: var(--border-strong); }
     .btn-rose-soft { background: var(--rose-soft); color: var(--rose); border-color: #fecdd3; }
     .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 12.5px; border-radius: 9px; }
 
-    /* Trello-style Day Card */
-    .day-card {
+    /* Activity & Mobilization Cards */
+    .act-card {
       background: var(--surface);
       border-radius: var(--r-card);
       box-shadow: var(--shadow-card);
@@ -433,9 +462,11 @@
       overflow: hidden;
       border-left: 6px solid var(--blue);
     }
-    .day-card.nocturno { border-left-color: var(--amber); }
+    .act-card.mov { border-left-color: var(--amber); }
+    .act-card.desmov { border-left-color: var(--teal); }
+    .act-card.nocturno { border-left-color: var(--purple); }
 
-    .day-head {
+    .act-head {
       padding: 11px 14px;
       background: var(--surface-soft);
       border-bottom: 1px solid #eef2f7;
@@ -444,21 +475,32 @@
       justify-content: space-between;
       gap: 8px;
     }
-
-    .day-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .act-card.mov .act-head { background: var(--amber-soft); }
+    .act-card.desmov .act-head { background: var(--teal-soft); }
 
     .tag {
       font-size: 11.5px;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
+      display: inline-block;
     }
     .tag-blue { background: var(--blue); color: #fff; }
     .tag-amber { background: var(--amber); color: #fff; }
+    .tag-teal { background: var(--teal); color: #fff; }
     .tag-soft-blue { background: var(--blue-soft); color: #0369a1; }
-    .tag-soft-teal { background: var(--teal-soft); color: #0f766e; }
     .tag-soft-green { background: var(--green-soft); color: #047857; }
     .tag-soft-orange { background: var(--orange-soft); color: #c2410c; }
+
+    .act-body { padding: 14px; }
+    .act-foot {
+      padding: 10px 14px;
+      background: var(--surface-soft);
+      border-top: 1px solid #eef2f7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
     .icon-btn {
       width: 34px;
@@ -474,48 +516,32 @@
     }
     .icon-btn.del { color: var(--rose); background: var(--rose-soft); border-color: #fecdd3; }
 
-    .day-body { padding: 14px; }
-
-    /* Mini Personnel Cards Grid (3 horizontal mini-cards inside each Day!) */
-    .crew-mini-grid {
+    /* Mini Crew Grid */
+    .crew-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin: 12px 0;
     }
 
-    .crew-mini-card {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 13px;
+    .crew-box {
+      border-radius: 12px;
       padding: 9px 6px;
       text-align: center;
+      border: 1px solid var(--border);
     }
+    .crew-box.b-l { background: #eff6ff; border-color: #bfdbfe; }
+    .crew-box.b-e { background: #fff7ed; border-color: #fed7aa; }
+    .crew-box.b-a { background: #f0fdfa; border-color: #99f6e4; }
+    .crew-box strong { display: block; font-size: 11.5px; color: var(--ink); }
+    .crew-box small { display: block; font-size: 10.5px; color: var(--muted); margin-bottom: 6px; }
 
-    .crew-mini-card.c-l { background: #eff6ff; border-color: #bfdbfe; }
-    .crew-mini-card.c-e { background: #fff7ed; border-color: #fed7aa; }
-    .crew-mini-card.c-a { background: #f0fdfa; border-color: #99f6e4; }
-
-    .crew-mini-card strong {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .crew-mini-card small {
-      display: block;
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-bottom: 7px;
-    }
-
-    .mini-stepper {
+    .stepper {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
-
     .step-btn {
       width: 30px;
       height: 30px;
@@ -532,25 +558,10 @@
       line-height: 1;
     }
     .step-btn:active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
-
-    .step-val {
-      min-width: 20px;
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--ink);
-    }
-
-    .day-foot {
-      padding: 10px 14px;
-      background: #f8fafc;
-      border-top: 1px solid #eef2f7;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .step-val { min-width: 22px; font-size: 15.5px; font-weight: 900; text-align: center; }
 
     /* Chips */
-    .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
     .chip {
       border: 1.5px solid var(--border);
       background: #fff;
@@ -562,56 +573,40 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .chip.active-rose { background: var(--rose); border-color: var(--rose); color: #fff; }
-    .chip.active-indigo { background: var(--indigo); border-color: var(--indigo); color: #fff; }
-    .chip.soft-orange { background: var(--orange-soft); border-color: #fed7aa; color: #c2410c; }
     .chip.soft-blue { background: var(--blue-soft); border-color: #bae6fd; color: #0369a1; font-size: 11px; padding: 4px 9px; }
+    .chip.soft-orange { background: var(--orange-soft); border-color: #fed7aa; color: #c2410c; }
+    .chip.on-rose { background: var(--rose); border-color: var(--rose); color: #fff; }
+    .chip.on-indigo { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .chip.on-green { background: var(--green); border-color: var(--green); color: #fff; }
 
-    /* 2x2 Tappable Mini-Cards for Viáticos & Hospedaje */
-    .viatico-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 12px 0;
+    /* Empty State Card */
+    .empty-card {
+      background: #fff;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--r-card);
+      padding: 26px 18px;
+      text-align: center;
+      margin-bottom: 14px;
     }
+    .empty-card strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
+    .empty-card p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 
-    .viatico-card {
-      background: var(--surface-soft);
-      border: 2px solid var(--border);
-      border-radius: var(--r-tile);
-      padding: 11px 12px;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .viatico-card.on {
-      background: var(--teal-soft);
-      border-color: var(--teal);
-      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.14);
-    }
-
-    .viatico-card.on.hotel {
-      background: var(--indigo-soft);
-      border-color: var(--indigo);
-      box-shadow: 0 2px 8px rgba(67, 56, 202, 0.14);
-    }
-
-    .viatico-card-top {
+    /* Toggle Card */
+    .switch-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      margin-bottom: 12px;
     }
-    .viatico-card-top strong { font-size: 13.5px; color: var(--ink); }
-    .viatico-card-top input { width: 18px; height: 18px; accent-color: var(--teal); cursor: pointer; }
-    .viatico-card.hotel .viatico-card-top input { accent-color: var(--indigo); }
-
-    .viatico-card .v-val { font-size: 17px; font-weight: 900; color: var(--ink); }
-    .viatico-card .v-sub { font-size: 11px; color: var(--muted); }
+    .switch-box.on-orange { background: var(--orange-soft); border-color: #fdba74; }
+    .switch-box.on-purple { background: var(--purple-soft); border-color: #c4b5fd; }
+    .switch-box input { width: 20px; height: 20px; cursor: pointer; flex-shrink: 0; }
 
     /* Equipment Row */
     .eq-row {
@@ -623,7 +618,7 @@
     }
     .eq-row input { min-height: 38px; padding: 6px 8px; font-size: 13.5px; }
 
-    .readout-tile {
+    .readout {
       min-height: 42px;
       display: flex;
       align-items: center;
@@ -636,108 +631,98 @@
       color: var(--purple);
     }
 
-    /* Price Dashboard Cards */
+    /* Viáticos 2x2 Mini-Cards */
+    .viat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .viat-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--r-tile);
+      padding: 11px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .viat-card.on { background: var(--teal-soft); border-color: var(--teal); }
+    .viat-card.on.hotel { background: var(--indigo-soft); border-color: var(--indigo); }
+    .viat-top { display: flex; justify-content: space-between; align-items: center; }
+    .viat-top input { width: 18px; height: 18px; accent-color: var(--teal); }
+    .viat-card.hotel .viat-top input { accent-color: var(--indigo); }
+    .viat-val { font-size: 17px; font-weight: 900; color: var(--ink); }
+    .viat-sub { font-size: 11px; color: var(--muted); }
+
+    /* Final Dashboard (Step 5) */
     .hero-card {
-      background: linear-gradient(135deg, #1e3a8a 0%, #4338ca 100%);
+      background: linear-gradient(135deg, #0f294a 0%, #4338ca 100%);
       color: #fff;
       border-radius: var(--r-card);
       padding: 20px 18px;
       margin-bottom: 12px;
-      box-shadow: 0 6px 20px rgba(30, 58, 138, 0.24);
+      box-shadow: 0 6px 20px rgba(15, 41, 74, 0.24);
     }
-    .hero-card small {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #c7d2fe;
-      font-weight: 700;
-    }
-    .hero-card .big-usd {
-      font-size: 38px;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-top: 4px;
-    }
-    .hero-card .sub-bs {
-      font-size: 13px;
-      color: #e0e7ff;
-      margin-top: 4px;
-    }
+    .hero-card small { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #c7d2fe; font-weight: 700; }
+    .hero-card .big-usd { font-size: 38px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; margin-top: 4px; }
+    .hero-card .sub-bs { font-size: 13px; color: #e0e7ff; margin-top: 4px; }
 
-    .pocket-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
+    .pocket-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .metric-card {
-      background: var(--surface);
+      background: #fff;
       border-radius: var(--r-tile);
       padding: 13px;
       box-shadow: var(--shadow-card);
       border-left: 5px solid var(--green);
     }
-    .metric-card.m-green { border-left-color: var(--green); background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); }
-    .metric-card.m-amber { border-left-color: var(--orange); background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%); }
-    .metric-card span { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--muted); display: block; }
-    .metric-card strong { font-size: 21px; font-weight: 900; color: var(--ink); display: block; margin-top: 2px; }
-    .metric-card small { font-size: 11px; color: var(--muted); display: block; margin-top: 3px; }
+    .metric-card.m-green { border-left-color: var(--green); background: linear-gradient(135deg, #fff 0%, #ecfdf5 100%); }
+    .metric-card.m-orange { border-left-color: var(--orange); background: linear-gradient(135deg, #fff 0%, #fff7ed 100%); }
+    .metric-card span { font-size: 10.5px; font-weight: 800; text-transform: uppercase; display: block; }
+    .metric-card strong { font-size: 20px; font-weight: 900; display: block; margin-top: 2px; }
+    .metric-card small { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
 
-    /* Cost Breakdown Mini-Cards Grid */
-    .breakdown-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
+    .bk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .bk-tile {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-left: 4px solid var(--blue);
     }
+    .bk-tile.b-amber { border-left-color: var(--amber); }
     .bk-tile.b-blue { border-left-color: var(--blue); }
     .bk-tile.b-orange { border-left-color: var(--orange); }
     .bk-tile.b-purple { border-left-color: var(--purple); }
     .bk-tile.b-teal { border-left-color: var(--teal); }
     .bk-tile.b-rose { border-left-color: var(--rose); }
     .bk-tile.b-green { border-left-color: var(--green); background: var(--green-soft); }
-
     .bk-tile span { font-size: 11px; font-weight: 700; color: var(--muted); display: block; }
-    .bk-tile strong { font-size: 16px; font-weight: 900; color: var(--ink); }
+    .bk-tile strong { font-size: 15.5px; font-weight: 900; color: var(--ink); }
 
-    .bar-track {
-      height: 10px;
-      border-radius: 999px;
-      overflow: hidden;
+    /* Sticky Bottom Wizard Navigation */
+    .wizard-footer {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      height: calc(var(--footer-h) + env(safe-area-inset-bottom));
+      padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      background: #fff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
       display: flex;
-      background: var(--canvas);
-      margin: 10px 0 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 50;
     }
 
-    .bar-legend {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-      font-size: 11.5px;
-      color: var(--ink-2);
-    }
-
-    .legend-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 3px;
-      display: inline-block;
-      margin-right: 5px;
-    }
-
-    /* Saved Trello Cards */
     .saved-card {
-      background: var(--surface);
+      background: #fff;
       border-radius: var(--r-card);
       box-shadow: var(--shadow-card);
       border-left: 6px solid var(--indigo);
@@ -745,88 +730,18 @@
       margin-bottom: 12px;
     }
 
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 540px;
-      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
-      padding-bottom: env(safe-area-inset-bottom);
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      z-index: 50;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
-    }
-
-    .nav-item {
-      border: none;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .nav-item svg {
-      width: 22px;
-      height: 22px;
-      stroke: currentColor;
-      stroke-width: 2;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .nav-item.active { color: var(--indigo); }
-    .nav-item.active::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 22%;
-      right: 22%;
-      height: 3.5px;
-      border-radius: 0 0 4px 4px;
-      background: var(--indigo);
-    }
-
-    .nav-badge {
-      position: absolute;
-      top: 6px;
-      right: 16%;
-      background: var(--rose);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 999px;
-      min-width: 17px;
-      text-align: center;
-    }
-
     .toast {
       position: fixed;
-      bottom: calc(var(--nav-h) + 14px);
+      bottom: calc(var(--footer-h) + 14px);
       left: 50%;
       transform: translateX(-50%) translateY(10px);
-      background: var(--indigo-dark);
+      background: var(--navy);
       color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24);
       opacity: 0;
       pointer-events: none;
       transition: all 0.2s;
@@ -838,16 +753,64 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Print Sheet */
+    /* Confirmation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 150;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28);
+      border-top: 6px solid var(--indigo);
+      padding: 20px 18px 18px;
+    }
+    .modal-card h3 {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .modal-card p {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .modal-summary {
+      background: var(--indigo-soft);
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
     #printSheet { display: none; }
     @media print {
       html, body { background: #fff; }
       .app-shell { display: none !important; }
       #printSheet { display: block !important; padding: 16px; color: #0f172a; font-size: 12.5px; }
-      #printSheet h2 { font-size: 19px; color: #1e3a8a; margin-bottom: 4px; }
+      #printSheet h2 { font-size: 19px; color: #0f294a; margin-bottom: 4px; }
       #printSheet table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; }
       #printSheet th, #printSheet td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: left; }
-      #printSheet th { background: #eef2ff; color: #1e3a8a; }
+      #printSheet th { background: #eef2ff; color: #0f294a; }
       #printSheet .r { text-align: right; font-variant-numeric: tabular-nums; }
     }
   </style>
@@ -855,189 +818,226 @@
 <body>
 
 <div class="app-shell">
-  <!-- TOP BAR -->
+  <!-- TOP HEADER -->
   <header class="top-bar">
-    <div class="top-bar-row">
+    <div class="top-row">
       <div class="brand">
-        <div class="brand-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="3" width="8" height="8" rx="2" fill="#60a5fa"/>
-            <rect x="13" y="3" width="8" height="8" rx="2" fill="#fbbf24"/>
-            <rect x="3" y="13" width="8" height="8" rx="2" fill="#2dd4bf"/>
-            <rect x="13" y="13" width="8" height="8" rx="2" fill="#34d399"/>
+        <div class="brand-icon" style="padding:2px; overflow:hidden;">
+          <svg width="32" height="32" viewBox="0 0 512 512" fill="none">
+            <path d="M112 448c0-74 62-122 144-122s144 48 144 122v22H112v-22z" fill="#38bdf8"/>
+            <path d="M174 334l22 136h34l-14-142c-15 1-29 3-42 6z" fill="#facc15"/>
+            <path d="M338 334l-22 136h-34l14-142c15 1 29 3 42 6z" fill="#facc15"/>
+            <rect x="226" y="294" width="60" height="44" rx="18" fill="#f1c27d"/>
+            <circle cx="256" cy="238" r="72" fill="#f6cfa0"/>
+            <circle cx="232" cy="236" r="8" fill="#0f172a"/>
+            <circle cx="280" cy="236" r="8" fill="#0f172a"/>
+            <path d="M234 266c12 12 32 12 44 0" fill="none" stroke="#7c2d12" stroke-width="8" stroke-linecap="round"/>
+            <path d="M174 206c0-56 36-96 82-96s82 40 82 96H174z" fill="#facc15"/>
+            <rect x="156" y="194" width="200" height="24" rx="12" fill="#f59e0b"/>
+            <path d="M262 128l-24 32h16l-6 24 26-34h-16l4-22z" fill="#0f294a"/>
           </svg>
         </div>
         <div>
-          <h1>Cotizador de Jaime Zerpa</h1>
-          <span>Tablero de presupuestos</span>
+          <h1>Cotizador de Instalaciones</h1>
+          <span>Guía paso a paso desde $0</span>
         </div>
       </div>
-      <div class="live-total-card" onclick="switchView('precio')" title="Ir al precio final">
-        <small>Cobrar</small>
-        <strong class="num" id="topPriceUSD">$0</strong>
+      <div class="live-total" onclick="goStep(5)" title="Ver resumen final">
+        <small>Total</small>
+        <strong class="num" id="topTotalUSD">$0.00</strong>
       </div>
     </div>
 
-    <div class="top-pills">
-      <button class="top-pill-btn" onclick="loadExampleLocal()">Ej. Local (3d)</button>
-      <button class="top-pill-btn" onclick="loadExampleForaneo()">Ej. Foráneo (4d)</button>
-      <button class="top-pill-btn" onclick="resetJob()">+ Nuevo</button>
-      <button class="top-pill-btn" onclick="saveJobToHistory()">Guardar</button>
+    <div class="top-tools">
+      <div class="top-tools-left">
+        <button class="tool-pill active" id="navWizardBtn" onclick="openMode('wizard')">Cotizador</button>
+        <button class="tool-pill" id="navSavedBtn" onclick="openMode('saved')">Guardados (<span id="savedCountLbl">0</span>)</button>
+        <button class="tool-pill" id="navRatesBtn" onclick="openMode('rates')">Tarifas</button>
+      </div>
+      <button class="tool-pill" onclick="resetToZero()" title="Empezar de cero">↺ $0</button>
     </div>
   </header>
 
-  <div class="content">
-    <!-- SCANNABLE 4-CARD KPI BOARD -->
-    <div class="kpi-board">
-      <div class="kpi-tile t-blue" onclick="switchView('dias')">
-        <span class="kpi-tile-lbl">Mano Obra</span>
-        <strong class="kpi-tile-val num" id="kpiMO">$0</strong>
-      </div>
-      <div class="kpi-tile t-orange" onclick="switchView('gastos')">
-        <span class="kpi-tile-lbl">Equipos</span>
-        <strong class="kpi-tile-val num" id="kpiEq">$0</strong>
-      </div>
-      <div class="kpi-tile t-purple" onclick="switchView('gastos')">
-        <span class="kpi-tile-lbl">Vehículo</span>
-        <strong class="kpi-tile-val num" id="kpiVeh">$0</strong>
-      </div>
-      <div class="kpi-tile t-teal" onclick="switchView('gastos')">
-        <span class="kpi-tile-lbl">Viáticos</span>
-        <strong class="kpi-tile-val num" id="kpiViat">$0</strong>
-      </div>
+  <!-- STEP PROGRESS BAR (visible in wizard mode) -->
+  <div id="stepperBar" class="stepper-bar">
+    <div class="step-track"><div class="step-track-fill" id="stepTrackFill" style="width:20%;"></div></div>
+    <div class="steps-pills">
+      <button class="step-pill active" data-step="1" onclick="goStep(1)"><span class="sp-num">1</span><span class="sp-lbl">Inicio</span></button>
+      <button class="step-pill" data-step="2" onclick="goStep(2)"><span class="sp-num">2</span><span class="sp-lbl">Actividades</span></button>
+      <button class="step-pill" data-step="3" onclick="goStep(3)"><span class="sp-num">3</span><span class="sp-lbl">Eq. / Veh.</span></button>
+      <button class="step-pill" data-step="4" onclick="goStep(4)"><span class="sp-num">4</span><span class="sp-lbl">Viáticos</span></button>
+      <button class="step-pill" data-step="5" onclick="goStep(5)"><span class="sp-num">5</span><span class="sp-lbl">Precio</span></button>
     </div>
+  </div>
 
-    <!-- ===================================================== -->
-    <!-- VIEW 1: DÍAS Y PERSONAL                               -->
-    <!-- ===================================================== -->
-    <section id="view-dias" class="view active">
-      <!-- TARJETA TRABAJO -->
+  <div class="content">
+    <!-- =================================================================== -->
+    <!-- PASO 1: DATOS DEL TRABAJO Y UBICACIÓN (LOCAL / FORÁNEO)             -->
+    <!-- =================================================================== -->
+    <section id="step-1" class="screen active">
+      <div class="step-intro">
+        <span class="kicker">Paso 1 de 5</span>
+        <h2>¿Qué instalación vas a cotizar?</h2>
+        <p>Comienza llenando los datos básicos e indicando si el sitio es local o foráneo.</p>
+      </div>
+
       <div class="card c-indigo">
         <div class="card-head">
-          <div class="card-title">
-            <span class="cat-dot dot-indigo">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            </span>
-            Datos del Trabajo
-          </div>
-          <span class="card-total-tag num" id="badgeResumenDias">0d · 0p-d</span>
+          <div class="card-title">Datos del Trabajo</div>
         </div>
         <div class="card-body">
           <div class="field">
-            <label>Nombre del trabajo / servicio</label>
-            <input type="text" id="jobTitulo" placeholder="Ej. Instalación UPS 40 kVA + cableado" oninput="updateJob('titulo', this.value)" />
+            <label>Nombre del servicio / instalación</label>
+            <input type="text" id="jobTitulo" placeholder="Ej. Instalación UPS 40 kVA + Banco de Baterías" oninput="updateJob('titulo', this.value)" />
           </div>
           <div class="grid-2">
             <div class="field">
               <label>Cliente</label>
-              <input type="text" id="jobCliente" placeholder="Quien contrata" oninput="updateJob('cliente', this.value)" />
+              <input type="text" id="jobCliente" placeholder="Nombre o empresa" oninput="updateJob('cliente', this.value)" />
             </div>
             <div class="field">
               <label>Ciudad / Sitio</label>
-              <input type="text" id="jobSitio" placeholder="Caracas / Valencia" oninput="updateJob('sitio', this.value)" />
-            </div>
-          </div>
-          <div class="field" style="margin-top:4px;">
-            <label>Zona de ejecución</label>
-            <div class="seg-control">
-              <button class="seg-btn blue" id="btnScopeLocal" onclick="setScope(true)">Ciudad Base (Local)</button>
-              <button class="seg-btn amber" id="btnScopeForaneo" onclick="setScope(false)">Fuera de Ciudad</button>
+              <input type="text" id="jobSitio" placeholder="Ej. Caracas / Valencia" oninput="updateJob('sitio', this.value)" />
             </div>
           </div>
         </div>
       </div>
 
-      <!-- BOARD DE DÍAS -->
-      <div class="board-header">
-        <h2>Tarjetas por Día</h2>
-        <span class="board-badge" id="lblCountDays">2 días</span>
-      </div>
-
-      <div id="daysContainer"></div>
-
-      <button class="btn btn-blue btn-block" onclick="addDay()" style="margin-bottom:14px;">
-        + Agregar tarjeta de Día
-      </button>
-
-      <!-- TARJETA DIFICULTAD -->
-      <div class="card c-rose">
+      <div class="card c-amber">
         <div class="card-head">
-          <div class="card-title">
-            <span class="cat-dot dot-rose">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </span>
-            Dificultad de Campo
-          </div>
-          <span class="card-total-tag num" style="color:var(--rose);" id="lblDifExtra">+$0.00</span>
+          <div class="card-title">¿Dónde queda el sitio de trabajo?</div>
         </div>
         <div class="card-body">
-          <p class="hint">Activa recargos rápidos sobre la mano de obra según las condiciones del sitio:</p>
-          <div class="chips-wrap" id="difficultyChips"></div>
+          <div class="choice-grid">
+            <button class="choice-card selected-local" id="choiceLocal" onclick="selectForaneo(false)">
+              <div class="cc-ico">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+              </div>
+              <strong>Ciudad Base</strong>
+              <span>Trabajo local. Sin movilización ni hotel.</span>
+            </button>
+            <button class="choice-card" id="choiceForaneo" onclick="selectForaneo(true)">
+              <div class="cc-ico">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <strong>Sitio Foráneo</strong>
+              <span>Agrega Movilización (ida) y Desmovilización (retorno).</span>
+            </button>
+          </div>
+
+          <div id="foraneoNotice" style="display:none; margin-top:12px; padding:11px 12px; background:var(--amber-soft); border:1.5px solid #fcd34d; border-radius:12px; font-size:12.5px; color:#92400e;">
+            <strong>Sitio Foráneo activado:</strong> en el siguiente paso verás las tarjetas de <strong>Movilización (Ida)</strong> y <strong>Desmovilización (Retorno)</strong> para definir si cada traslado toma <strong>½ día o 1 día</strong> y qué personal viaja.
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================== -->
-    <!-- VIEW 2: GASTOS (EQUIPOS, VEHÍCULO, VIÁTICOS)          -->
-    <!-- ===================================================== -->
-    <section id="view-gastos" class="view">
-      <!-- TARJETA EQUIPOS Y HERRAMIENTAS (NARANJA) -->
-      <div class="card c-orange">
+    <!-- =================================================================== -->
+    <!-- PASO 2: ACTIVIDADES (CON MOVILIZACIÓN Y DESMOVILIZACIÓN FORÁNEA)    -->
+    <!-- =================================================================== -->
+    <section id="step-2" class="screen">
+      <div class="step-intro">
+        <span class="kicker">Paso 2 de 5</span>
+        <h2>Actividades y Mano de Obra</h2>
+        <p>Agrega el trabajo actividad por actividad e indica el personal exacto para cada una.</p>
+      </div>
+
+      <!-- TARJETA MOVILIZACIÓN (SOLO SI ES FORÁNEO) -->
+      <div id="movCardWrap" style="display:none;"></div>
+
+      <!-- ACTIVIDADES DE EJECUCIÓN -->
+      <div id="activitiesContainer"></div>
+
+      <button class="btn btn-blue btn-block" onclick="addActivity()" style="margin-bottom:14px;">
+        + Agregar actividad de instalación
+      </button>
+
+      <!-- TARJETA DESMOVILIZACIÓN (SOLO SI ES FORÁNEO) -->
+      <div id="desmovCardWrap" style="display:none;"></div>
+
+      <!-- DIFICULTAD OPCIONAL -->
+      <div class="card c-rose">
         <div class="card-head">
-          <div class="card-title">
-            <span class="cat-dot dot-orange">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-            </span>
-            Equipos y Herramientas
-          </div>
-          <span class="card-total-tag num" style="color:var(--orange);" id="subEquipos">$0.00</span>
+          <div class="card-title">Dificultad de campo (opcional)</div>
+          <span class="card-tag num" style="color:var(--rose);" id="lblDifExtra">+$0.00</span>
         </div>
         <div class="card-body">
-          <div class="field">
-            <label>Desgaste de herramienta básica propia</label>
-            <div class="grid-2">
-              <select id="herrModo" onchange="updateTools('modo', this.value)">
-                <option value="dia">USD por día</option>
-                <option value="pct">% sobre MO</option>
-              </select>
-              <input type="number" id="herrValor" min="0" step="1" oninput="updateTools('valor', parseFloat(this.value)||0)" />
+          <p class="hint">Solo activa si el trabajo requiere recargo sobre las actividades de ejecución:</p>
+          <div class="chips" id="difficultyChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PASO 3: EQUIPOS, HERRAMIENTAS Y VEHÍCULO                            -->
+    <!-- =================================================================== -->
+    <section id="step-3" class="screen">
+      <div class="step-intro">
+        <span class="kicker">Paso 3 de 5</span>
+        <h2>Equipos, Herramientas y Vehículo</h2>
+        <p>Todo comienza en $0. Activa solo los equipos y traslados que vas a usar.</p>
+      </div>
+
+      <!-- EQUIPOS Y HERRAMIENTAS -->
+      <div class="card c-orange">
+        <div class="card-head">
+          <div class="card-title">Equipos y Herramientas</div>
+          <span class="card-tag num" style="color:var(--orange);" id="subEquipos">$0.00</span>
+        </div>
+        <div class="card-body">
+          <label class="switch-box" id="boxHerrBasica">
+            <div>
+              <strong style="font-size:13.5px; display:block;">Desgaste de herramienta básica propia</strong>
+              <span class="hint">Taladros, pinzas, escalera, brocas y consumibles menores</span>
             </div>
-            <div class="hint" id="lblHerrBasicaCalc"></div>
+            <input type="checkbox" id="chkHerrBasica" style="accent-color:var(--orange);" onchange="updateTools('usarBasica', this.checked)" />
+          </label>
+
+          <div id="herrBasicaFields" style="display:none; margin-bottom:12px;">
+            <div class="grid-2">
+              <div class="field">
+                <label>Modalidad</label>
+                <select id="herrModo" onchange="updateTools('modo', this.value)">
+                  <option value="dia">USD por día de obra</option>
+                  <option value="pct">% sobre Mano de Obra</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Monto / %</label>
+                <input type="number" id="herrValor" min="0" step="1" oninput="updateTools('valor', parseFloat(this.value)||0)" />
+              </div>
+            </div>
+            <div class="hint" id="lblHerrCalc"></div>
           </div>
 
-          <div style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
+          <div style="padding-top:10px; border-top:1px dashed var(--border);">
             <label style="font-size:12px; font-weight:700; color:var(--ink-2);">Equipos especiales o alquileres (toca para agregar):</label>
-            <div class="chips-wrap" id="quickEquipChips" style="margin-bottom:10px;"></div>
+            <div class="chips" id="quickEquipChips" style="margin-bottom:10px;"></div>
             <div id="equipListContainer"></div>
-            <button class="btn btn-outline btn-sm btn-block" onclick="addCustomEquip()">+ Agregar equipo / alquiler</button>
+            <button class="btn btn-outline btn-sm btn-block" onclick="addCustomEquip()">+ Agregar otro equipo / alquiler</button>
           </div>
         </div>
       </div>
 
-      <!-- TARJETA VEHÍCULO Y TRANSPORTE (MORADO) -->
+      <!-- VEHÍCULO Y TRANSPORTE -->
       <div class="card c-purple">
         <div class="card-head">
-          <div class="card-title">
-            <span class="cat-dot dot-purple">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-            </span>
-            Vehículo y Transporte
-          </div>
-          <span class="card-total-tag num" style="color:var(--purple);" id="subVehiculo">$0.00</span>
+          <div class="card-title">Vehículo y Transporte</div>
+          <span class="card-tag num" style="color:var(--purple);" id="subVehiculo">$0.00</span>
         </div>
         <div class="card-body">
-          <label style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:var(--purple-soft); border-radius:12px; margin-bottom:12px; cursor:pointer;">
+          <label class="switch-box" id="boxUsarVeh">
             <div>
-              <strong style="font-size:13.5px; color:var(--ink); display:block;">Uso de vehículo propio</strong>
-              <small class="hint">Combustible + desgaste diario (aceite, cauchos)</small>
+              <strong style="font-size:13.5px; display:block;">Uso de vehículo propio</strong>
+              <span class="hint">Combustible + desgaste diario (aceite, cauchos, mantenimiento)</span>
             </div>
-            <input type="checkbox" id="chkUsarVeh" style="width:20px; height:20px; accent-color:var(--purple);" onchange="updateVehicle('usarPropio', this.checked)" />
+            <input type="checkbox" id="chkUsarVeh" style="accent-color:var(--purple);" onchange="updateVehicle('usarPropio', this.checked)" />
           </label>
 
-          <div id="vehPropioFields">
+          <div id="vehFields" style="display:none;">
             <div class="field">
-              <label>Cálculo de combustible</label>
-              <div class="seg-control">
+              <label>¿Cómo estimar el combustible?</label>
+              <div class="seg">
                 <button class="seg-btn purple" id="btnFuelKm" onclick="updateVehicle('modoFuel', 'km')">Por Kilómetros</button>
                 <button class="seg-btn purple" id="btnFuelMonto" onclick="updateVehicle('modoFuel', 'monto')">Monto Directo ($)</button>
               </div>
@@ -1045,28 +1045,28 @@
 
             <div id="fuelKmBox" class="grid-2" style="margin-bottom:12px;">
               <div class="field">
-                <label>Km totales (i/v + obra)</label>
+                <label>Km totales (ida/vuelta + obra)</label>
                 <input type="number" id="vehKm" min="0" step="10" oninput="updateVehicle('kmTotales', parseFloat(this.value)||0)" />
               </div>
               <div class="field">
                 <label>Combustible</label>
-                <div class="readout-tile num" id="lblFuelCalc">$0.00</div>
+                <div class="readout num" id="lblFuelCalc">$0.00</div>
               </div>
             </div>
 
             <div id="fuelMontoBox" class="field" style="display:none;">
-              <label>Combustible estimado (USD)</label>
+              <label>Gasto de gasolina / gasoil (USD)</label>
               <input type="number" id="vehFuelDirecto" min="0" step="5" oninput="updateVehicle('fuelDirecto', parseFloat(this.value)||0)" />
             </div>
 
             <div class="grid-2" style="margin-bottom:12px;">
               <div class="field">
                 <label>Días de uso vehículo</label>
-                <input type="number" id="vehDias" min="0" step="1" oninput="updateVehicle('diasUso', parseFloat(this.value)||0)" />
+                <input type="number" id="vehDias" min="0" step="0.5" oninput="updateVehicle('diasUso', parseFloat(this.value)||0)" />
               </div>
               <div class="field">
-                <label>Desgaste ($<span id="lblDesgasteUnit">15</span>/d)</label>
-                <div class="readout-tile num" id="lblDesgasteCalc">$0.00</div>
+                <label>Desgaste ($<span id="lblDesgasteUnit">15</span>/día)</label>
+                <div class="readout num" id="lblDesgasteCalc">$0.00</div>
               </div>
             </div>
           </div>
@@ -1077,23 +1077,28 @@
               <input type="number" id="vehPeajes" min="0" step="2" oninput="updateVehicle('peajes', parseFloat(this.value)||0)" />
             </div>
             <div class="field">
-              <label>Flete / Taxis ($)</label>
+              <label>Flete / Pasajes / Taxis ($)</label>
               <input type="number" id="vehFlete" min="0" step="5" oninput="updateVehicle('flete', parseFloat(this.value)||0)" />
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- TARJETA VIÁTICOS Y HOSPEDAJE (TURQUESA — 2x2 MINI-TARJETAS) -->
+    <!-- =================================================================== -->
+    <!-- PASO 4: VIÁTICOS Y HOSPEDAJE                                        -->
+    <!-- =================================================================== -->
+    <section id="step-4" class="screen">
+      <div class="step-intro">
+        <span class="kicker">Paso 4 de 5</span>
+        <h2>Viáticos y Hospedaje</h2>
+        <p>Toca las tarjetas que aplican. Se calculan automáticamente según las personas de tus actividades.</p>
+      </div>
+
       <div class="card c-teal">
         <div class="card-head">
-          <div class="card-title">
-            <span class="cat-dot dot-teal">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
-            </span>
-            Viáticos y Hospedaje
-          </div>
-          <span class="card-total-tag num" style="color:var(--teal);" id="subViaticos">$0.00</span>
+          <div class="card-title">Comidas y Hotel por Zona</div>
+          <span class="card-tag num" style="color:var(--teal);" id="subViaticos">$0.00</span>
         </div>
         <div class="card-body">
           <div class="field">
@@ -1101,50 +1106,55 @@
             <select id="viatZona" onchange="changeViaticosZone(this.value)"></select>
           </div>
 
-          <div style="background:var(--teal-soft); color:#115e59; border:1px solid #99f6e4; border-radius:11px; padding:9px 11px; font-size:12px; font-weight:600;">
-            Base automática por tus días: <span id="lblAutoPersonasDia">0 pers-día · 0 noches-pers</span>
+          <div style="background:var(--teal-soft); border:1px solid #99f6e4; border-radius:12px; padding:10px 12px; font-size:12px; color:#115e59; margin-bottom:10px;">
+            <strong>Cálculo automático desde Paso 2:</strong>
+            <div id="lblAutoViaticosDetail" style="margin-top:3px;">0 personas-día · 0 noches-persona</div>
           </div>
 
-          <div class="viatico-grid">
-            <label class="viatico-card" id="cardDes">
-              <div class="viatico-card-top">
+          <button class="btn btn-outline btn-sm btn-block" onclick="suggestViaticosForZone()" style="margin-bottom:6px;">
+            ✨ Sugerir comidas/hotel según ubicación (<span id="lblSugScope">Local</span>)
+          </button>
+
+          <div class="viat-grid">
+            <label class="viat-card" id="cardDes">
+              <div class="viat-top">
                 <strong>Desayuno</strong>
                 <input type="checkbox" id="chkDes" onchange="updateViaticos('desayuno', this.checked)" />
               </div>
-              <div class="v-val num" id="valDes">$0.00</div>
-              <div class="v-sub" id="subDesCalc">Desactivado</div>
+              <div class="viat-val num" id="valDes">$0.00</div>
+              <div class="viat-sub" id="subDesCalc">Sin marcar</div>
             </label>
 
-            <label class="viatico-card" id="cardAlm">
-              <div class="viatico-card-top">
+            <label class="viat-card" id="cardAlm">
+              <div class="viat-top">
                 <strong>Almuerzo</strong>
                 <input type="checkbox" id="chkAlm" onchange="updateViaticos('almuerzo', this.checked)" />
               </div>
-              <div class="v-val num" id="valAlm">$0.00</div>
-              <div class="v-sub" id="subAlmCalc">Desactivado</div>
+              <div class="viat-val num" id="valAlm">$0.00</div>
+              <div class="viat-sub" id="subAlmCalc">Sin marcar</div>
             </label>
 
-            <label class="viatico-card" id="cardCen">
-              <div class="viatico-card-top">
+            <label class="viat-card" id="cardCen">
+              <div class="viat-top">
                 <strong>Cena</strong>
                 <input type="checkbox" id="chkCen" onchange="updateViaticos('cena', this.checked)" />
               </div>
-              <div class="v-val num" id="valCen">$0.00</div>
-              <div class="v-sub" id="subCenCalc">Desactivado</div>
+              <div class="viat-val num" id="valCen">$0.00</div>
+              <div class="viat-sub" id="subCenCalc">Sin marcar</div>
             </label>
 
-            <label class="viatico-card hotel" id="cardHosp">
-              <div class="viatico-card-top">
+            <label class="viat-card hotel" id="cardHosp">
+              <div class="viat-top">
                 <strong>Hospedaje</strong>
                 <input type="checkbox" id="chkHosp" onchange="updateViaticos('hospedaje', this.checked)" />
               </div>
-              <div class="v-val num" id="valHosp">$0.00</div>
-              <div class="v-sub" id="subHospCalc">No aplica</div>
+              <div class="viat-val num" id="valHosp">$0.00</div>
+              <div class="viat-sub" id="subHospCalc">Sin marcar</div>
             </label>
           </div>
 
           <details>
-            <summary style="font-size:12.5px; font-weight:700; color:var(--teal); cursor:pointer;">Ajustar tarifas de comida y hotel de esta zona</summary>
+            <summary style="font-size:12.5px; font-weight:700; color:var(--teal); cursor:pointer;">Ajustar precios de comida/hotel de esta zona</summary>
             <div class="grid-2" style="margin-top:10px;">
               <div class="field"><label>Desayuno ($)</label><input type="number" id="ovDes" min="0" step="0.5" oninput="updateActiveZonePrice('desayuno', parseFloat(this.value)||0)" /></div>
               <div class="field"><label>Almuerzo ($)</label><input type="number" id="ovAlm" min="0" step="0.5" oninput="updateActiveZonePrice('almuerzo', parseFloat(this.value)||0)" /></div>
@@ -1156,47 +1166,92 @@
       </div>
     </section>
 
-    <!-- ===================================================== -->
-    <!-- VIEW 3: TABLERO DE PRECIO FINAL                       -->
-    <!-- ===================================================== -->
-    <section id="view-precio" class="view">
-      <!-- HERO TOTAL CARD -->
-      <div class="hero-card">
-        <small>Precio Total a Cobrar al Cliente</small>
-        <div class="big-usd num" id="finalPriceUSD">$0.00</div>
-        <div class="sub-bs num" id="finalPriceBs">Ref. Bs 0,00</div>
+    <!-- =================================================================== -->
+    <!-- PASO 5: MARGEN, RESUMEN Y ENVÍO                                     -->
+    <!-- =================================================================== -->
+    <section id="step-5" class="screen">
+      <div class="step-intro">
+        <span class="kicker">Paso 5 de 5</span>
+        <h2>Precio Final y Cotización</h2>
+        <p>Define tus imprevistos y ganancia, revisa tu resumen y envía la oferta al cliente.</p>
       </div>
 
-      <!-- 2 METRIC CARDS: LIBRE VS GASTOS -->
-      <div class="pocket-grid-2">
+      <!-- HERO TOTAL -->
+      <div class="hero-card">
+        <small>Precio Total de la Instalación</small>
+        <div class="big-usd num" id="finalPriceUSD">$0.00</div>
+        <div class="sub-bs num" id="finalPriceBs">Duración total: 0 días</div>
+      </div>
+
+      <!-- TE QUEDA EN MANO VS GASTOS -->
+      <div class="pocket-grid">
         <div class="metric-card m-green">
           <span style="color:var(--green);">Te queda en mano</span>
           <strong class="num" style="color:#065f46;" id="pocketLibre">$0.00</strong>
           <small id="pocketSubLibre">Tu jornal + ganancia</small>
         </div>
-        <div class="metric-card m-amber">
+        <div class="metric-card m-orange">
           <span style="color:var(--orange);">Gastos a pagar</span>
           <strong class="num" style="color:#9a3412;" id="pocketSale">$0.00</strong>
-          <small id="pocketSubImp">Incluye imprevistos</small>
+          <small id="pocketSubImp">Imprevistos: $0</small>
         </div>
       </div>
 
-      <!-- TARJETA TABLERO DE DESGLOSE -->
-      <div class="card c-blue">
+      <!-- MARGEN E IMPREVISTOS -->
+      <div class="card c-green">
         <div class="card-head">
-          <div class="card-title">
-            <span class="cat-dot dot-blue">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            </span>
-            Desglose en Tarjetas
-          </div>
-          <span class="card-total-tag num" id="sumCostoTotalTag">Costo $0</span>
+          <div class="card-title">Imprevistos y Ganancia</div>
         </div>
         <div class="card-body">
-          <div class="breakdown-grid">
+          <div class="field">
+            <label>Imprevistos (%)</label>
+            <div class="chips" id="impChips" style="margin-top:0; margin-bottom:6px;"></div>
+            <input type="number" id="pctImprevistos" min="0" max="50" step="1" oninput="updateFinance('pctImprevistos', parseFloat(this.value)||0)" />
+          </div>
+
+          <div class="field">
+            <label>Ganancia neta (%)</label>
+            <div class="chips" id="profitChips" style="margin-top:0; margin-bottom:6px;"></div>
+            <input type="number" id="pctGanancia" min="0" max="200" step="1" oninput="updateFinance('pctGanancia', parseFloat(this.value)||0)" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Tasa BCV (opcional)</label>
+              <input type="number" id="tasaBCV" min="0" step="0.01" placeholder="0" oninput="updateFinance('tasaBCV', parseFloat(this.value)||0)" />
+            </div>
+            <div class="field">
+              <label>Redondear total</label>
+              <select id="redondeo" onchange="updateFinance('redondeo', this.value)">
+                <option value="exacto">Exacto</option>
+                <option value="5">Múltiplo de $5</option>
+                <option value="10">Múltiplo de $10</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Notas y condiciones para el cliente</label>
+            <textarea id="jobNotas" placeholder="Ej. Incluye mano de obra, herramientas y traslado. No incluye materiales ni obra civil." oninput="updateJob('notas', this.value)"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESGLOSE EN TARJETAS -->
+      <div class="card c-blue">
+        <div class="card-head">
+          <div class="card-title">Desglose del Presupuesto</div>
+          <span class="card-tag num" id="sumCostoTag">Costo $0</span>
+        </div>
+        <div class="card-body">
+          <div class="bk-grid">
             <div class="bk-tile b-blue">
-              <span>Mano de Obra (<span id="sumDiasLbl">0d</span>)</span>
-              <strong class="num" id="sumMO">$0.00</strong>
+              <span>Actividades (<span id="sumActDias">0d</span>)</span>
+              <strong class="num" id="sumActMO">$0.00</strong>
+            </div>
+            <div class="bk-tile b-amber">
+              <span>Mov. / Desmov. (<span id="sumMovDias">0d</span>)</span>
+              <strong class="num" id="sumMovMO">$0.00</strong>
             </div>
             <div class="bk-tile b-orange">
               <span>Equipos y Herr.</span>
@@ -1211,78 +1266,24 @@
               <strong class="num" id="sumViat">$0.00</strong>
             </div>
             <div class="bk-tile b-rose">
-              <span>Imprevistos (<span id="sumImpPct">10</span>%)</span>
+              <span>Imprevistos (<span id="sumImpPct">0</span>%)</span>
               <strong class="num" id="sumImp">$0.00</strong>
             </div>
-            <div class="bk-tile b-green">
-              <span style="color:var(--green);">Ganancia Neta</span>
-              <strong class="num" style="color:#065f46;" id="sumGanancia">$0.00</strong>
-            </div>
           </div>
-
-          <div class="bar-track" id="priceBarTrack"></div>
-          <div class="bar-legend" id="priceBarLegend"></div>
-        </div>
-      </div>
-
-      <!-- TARJETA MARGEN Y CONDICIONES -->
-      <div class="card c-green">
-        <div class="card-head">
-          <div class="card-title">
-            <span class="cat-dot dot-green">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            </span>
-            Ajuste de Ganancia y Notas
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="field">
-            <label>Porcentaje de ganancia rápida</label>
-            <div class="chips-wrap" id="profitChips" style="margin-top:0; margin-bottom:10px;"></div>
-            <div class="grid-2">
-              <div class="field">
-                <label>Ganancia (%)</label>
-                <input type="number" id="pctGanancia" min="0" max="200" step="1" oninput="updateFinance('pctGanancia', parseFloat(this.value)||0)" />
-              </div>
-              <div class="field">
-                <label>Imprevistos (%)</label>
-                <input type="number" id="pctImprevistos" min="0" max="50" step="1" oninput="updateFinance('pctImprevistos', parseFloat(this.value)||0)" />
-              </div>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="field">
-              <label>Tasa BCV (Bs/USD)</label>
-              <input type="number" id="tasaBCV" min="0" step="0.01" oninput="updateFinance('tasaBCV', parseFloat(this.value)||0)" />
-            </div>
-            <div class="field">
-              <label>Redondeo</label>
-              <select id="redondeo" onchange="updateFinance('redondeo', this.value)">
-                <option value="exacto">Exacto</option>
-                <option value="5">Múltiplo de $5</option>
-                <option value="10">Múltiplo de $10</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label>Condiciones para WhatsApp y PDF</label>
-            <textarea id="jobNotas" placeholder="Alcances, exclusiones y forma de pago..." oninput="updateJob('notas', this.value)"></textarea>
+          <div class="bk-tile b-green" style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="color:var(--green); font-size:12.5px;">Ganancia Neta</span>
+            <strong class="num" style="color:#065f46; font-size:18px;" id="sumGanancia">$0.00</strong>
           </div>
         </div>
       </div>
 
-      <!-- TARJETA ACCIONES DE ENVÍO -->
+      <!-- ACCIONES -->
       <div class="card c-indigo">
         <div class="card-body" style="display:flex; flex-direction:column; gap:9px;">
-          <button class="btn btn-wa btn-block" onclick="shareWhatsApp()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            Enviar Cotización por WhatsApp
-          </button>
+          <button class="btn btn-wa btn-block" onclick="shareWhatsApp()">📲 Enviar Cotización por WhatsApp</button>
           <div class="grid-2">
             <button class="btn btn-outline" onclick="copyQuoteText()">Copiar Texto</button>
-            <button class="btn btn-indigo" onclick="saveJobToHistory()">Guardar Trabajo</button>
+            <button class="btn btn-indigo" onclick="saveJobToHistory()">Guardar</button>
           </div>
           <div class="grid-2">
             <button class="btn btn-blue" onclick="printDocument('cliente')">PDF Cliente</button>
@@ -1292,18 +1293,13 @@
       </div>
     </section>
 
-    <!-- ===================================================== -->
-    <!-- VIEW 4: GUARDADOS                                     -->
-    <!-- ===================================================== -->
-    <section id="view-guardados" class="view">
+    <!-- =================================================================== -->
+    <!-- PANTALLA GUARDADOS                                                  -->
+    <!-- =================================================================== -->
+    <section id="screen-saved" class="screen">
       <div class="card c-indigo">
         <div class="card-head">
-          <div class="card-title">
-            <span class="cat-dot dot-indigo">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            </span>
-            Presupuestos Guardados
-          </div>
+          <div class="card-title">Cotizaciones Guardadas</div>
           <button class="btn btn-indigo btn-sm" onclick="saveJobToHistory()">+ Guardar Actual</button>
         </div>
         <div class="card-body">
@@ -1314,58 +1310,38 @@
           </div>
         </div>
       </div>
-
       <div id="savedJobsList"></div>
     </section>
 
-    <!-- ===================================================== -->
-    <!-- VIEW 5: TARIFAS Y AJUSTES                             -->
-    <!-- ===================================================== -->
-    <section id="view-tarifas" class="view">
+    <!-- =================================================================== -->
+    <!-- PANTALLA TARIFAS                                                    -->
+    <!-- =================================================================== -->
+    <section id="screen-rates" class="screen">
       <div class="card c-indigo">
-        <div class="card-head">
-          <div class="card-title">
-            <span class="cat-dot dot-indigo">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </span>
-            Perfil de Cotización
-          </div>
-        </div>
+        <div class="card-head"><div class="card-title">Mis Datos (Encabezado de Oferta)</div></div>
         <div class="card-body">
           <div class="field">
-            <label>Nombre / Cuadrilla</label>
-            <input type="text" id="cfgNombre" placeholder="Jaime Zerpa — Servicios Eléctricos" oninput="updateConfig('nombreContratista', this.value)" />
+            <label>Nombre / Empresa / Cuadrilla</label>
+            <input type="text" id="cfgNombre" placeholder="Ej. Servicios de Instalación Eléctrica" oninput="updateConfig('nombreContratista', this.value)" />
           </div>
           <div class="field">
             <label>Teléfono / WhatsApp</label>
             <input type="tel" id="cfgTelefono" placeholder="Ej. 0414-0000000" oninput="updateConfig('telefono', this.value)" />
           </div>
+          <div class="field">
+            <label>Nota y condiciones predeterminadas (para cada nueva cotización)</label>
+            <textarea id="cfgNotaDefault" placeholder="Nota fija por defecto..." oninput="updateConfig('notaDefault', this.value)"></textarea>
+          </div>
         </div>
       </div>
 
       <div class="card c-blue">
-        <div class="card-head">
-          <div class="card-title">
-            <span class="cat-dot dot-blue">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </span>
-            Jornales Diarios (USD)
-          </div>
-        </div>
+        <div class="card-head"><div class="card-title">Jornales Diarios (USD)</div></div>
         <div class="card-body">
           <div class="grid-3">
-            <div class="field">
-              <label>Líder / Yo</label>
-              <input type="number" id="cfgJLider" min="0" step="1" oninput="updateConfig('jornalLider', parseFloat(this.value)||0)" />
-            </div>
-            <div class="field">
-              <label>Electricista</label>
-              <input type="number" id="cfgJElec" min="0" step="1" oninput="updateConfig('jornalElectricista', parseFloat(this.value)||0)" />
-            </div>
-            <div class="field">
-              <label>Ayudante</label>
-              <input type="number" id="cfgJAyud" min="0" step="1" oninput="updateConfig('jornalAyudante', parseFloat(this.value)||0)" />
-            </div>
+            <div class="field"><label>Líder / Yo</label><input type="number" id="cfgJLider" min="0" step="1" oninput="updateConfig('jornalLider', parseFloat(this.value)||0)" /></div>
+            <div class="field"><label>Electricista</label><input type="number" id="cfgJElec" min="0" step="1" oninput="updateConfig('jornalElectricista', parseFloat(this.value)||0)" /></div>
+            <div class="field"><label>Ayudante</label><input type="number" id="cfgJAyud" min="0" step="1" oninput="updateConfig('jornalAyudante', parseFloat(this.value)||0)" /></div>
           </div>
           <div class="field" style="margin-top:6px;">
             <label>Recargo nocturno / domingo / feriado (%)</label>
@@ -1375,78 +1351,48 @@
       </div>
 
       <div class="card c-purple">
-        <div class="card-head">
-          <div class="card-title">
-            <span class="cat-dot dot-purple">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-            </span>
-            Parámetros del Vehículo
-          </div>
-        </div>
+        <div class="card-head"><div class="card-title">Parámetros del Vehículo</div></div>
         <div class="card-body">
           <div class="grid-3">
-            <div class="field">
-              <label>Km / Litro</label>
-              <input type="number" id="cfgKmL" min="1" step="0.5" oninput="updateConfig('kmPorLitro', Math.max(1, parseFloat(this.value)||1))" />
-            </div>
-            <div class="field">
-              <label>USD / Litro</label>
-              <input type="number" id="cfgPrecioL" min="0" step="0.05" oninput="updateConfig('precioLitro', parseFloat(this.value)||0)" />
-            </div>
-            <div class="field">
-              <label>Desgaste $/d</label>
-              <input type="number" id="cfgDesgaste" min="0" step="1" oninput="updateConfig('desgasteVehDia', parseFloat(this.value)||0)" />
-            </div>
+            <div class="field"><label>Km / Litro</label><input type="number" id="cfgKmL" min="1" step="0.5" oninput="updateConfig('kmPorLitro', Math.max(1, parseFloat(this.value)||1))" /></div>
+            <div class="field"><label>USD / Litro</label><input type="number" id="cfgPrecioL" min="0" step="0.05" oninput="updateConfig('precioLitro', parseFloat(this.value)||0)" /></div>
+            <div class="field"><label>Desgaste $/d</label><input type="number" id="cfgDesgaste" min="0" step="1" oninput="updateConfig('desgasteVehDia', parseFloat(this.value)||0)" /></div>
           </div>
-          <p class="hint" style="margin-top:6px;">El desgaste cubre mantenimiento, aceite, cauchos y frenos del vehículo.</p>
         </div>
       </div>
 
       <div class="card c-teal">
-        <div class="card-head">
-          <div class="card-title">
-            <span class="cat-dot dot-teal">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </span>
-            Zonas de Viáticos y Hotel (USD)
-          </div>
-        </div>
+        <div class="card-head"><div class="card-title">Tarifas de Viáticos y Hotel por Zona (USD)</div></div>
         <div class="card-body" id="cfgZonesContainer"></div>
       </div>
 
-      <button class="btn btn-indigo btn-block" onclick="saveConfigAsDefault()" style="margin-bottom:10px;">Guardar Tarifas Predeterminadas</button>
+      <button class="btn btn-indigo btn-block" onclick="saveConfigAsDefault()" style="margin-bottom:10px;">Guardar Mis Tarifas Predeterminadas</button>
       <button class="btn btn-outline btn-block" onclick="resetFactoryConfig()">Restablecer Valores Iniciales</button>
     </section>
   </div>
 
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-view="dias" onclick="switchView('dias')">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-      <span>Días</span>
-    </button>
-    <button class="nav-item" data-view="gastos" onclick="switchView('gastos')">
-      <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-      <span>Gastos</span>
-    </button>
-    <button class="nav-item" data-view="precio" onclick="switchView('precio')">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1M12 6v2m0 8v2"/></svg>
-      <span>Precio</span>
-    </button>
-    <button class="nav-item" data-view="guardados" onclick="switchView('guardados')">
-      <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-      <span>Guardados</span>
-      <span class="nav-badge" id="savedBadge" style="display:none;">0</span>
-    </button>
-    <button class="nav-item" data-view="tarifas" onclick="switchView('tarifas')">
-      <svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
-      <span>Tarifas</span>
-    </button>
-  </nav>
+  <!-- BOTTOM STEPPER FOOTER -->
+  <footer id="wizardFooter" class="wizard-footer">
+    <button class="btn btn-outline" id="btnPrevStep" onclick="prevStep()" style="flex:1;">← Anterior</button>
+    <button class="btn btn-indigo" id="btnNextStep" onclick="nextStep()" style="flex:1.6;">Siguiente →</button>
+  </footer>
 </div>
 
 <div id="printSheet"></div>
 <div id="toast" class="toast"></div>
+
+<!-- MODAL DE CONFIRMACIÓN PASO 2 -> PASO 3 -->
+<div id="confirmModal" class="modal-backdrop" onclick="if(event.target===this) closeConfirmModal()">
+  <div class="modal-card">
+    <h3>¿Esas son todas las actividades?</h3>
+    <p>Antes de pasar a Equipos y Vehículo, confirma que ya cargaste todas las actividades del trabajo.</p>
+    <div class="modal-summary" id="confirmModalSummary"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeConfirmModal()">Revisar / Agregar</button>
+      <button class="btn btn-indigo" onclick="confirmProceedStep()">Sí, continuar →</button>
+    </div>
+  </div>
+</div>
 
 <script>
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -1456,15 +1402,18 @@
   }
 
   // =========================================================================
-  // DEFAULTS & STORAGE
+  // CONSTANTS & DEFAULTS
   // =========================================================================
-  const KEY_CFG = 'cotizador_jaime_zerpa_cfg_v1';
-  const KEY_DRAFT = 'cotizador_jaime_zerpa_draft_v1';
-  const KEY_SAVED = 'cotizador_jaime_zerpa_saved_v1';
+  const KEY_CFG = 'cotizador_inst_cfg_v1';
+  const KEY_DRAFT = 'cotizador_inst_draft_v1';
+  const KEY_SAVED = 'cotizador_inst_saved_v1';
+
+  const DEFAULT_NOTA = 'Incluye mano de obra calificada, supervisión en sitio y herramientas básicas descritas. No incluye materiales eléctricos, obra civil ni alquiler de grúa o montacargas salvo que se indique expresamente. Validez de la oferta: 7 días continuos. Forma de pago: 50% de anticipo al iniciar y 50% contra culminación del servicio. Pagos en bolívares indexados a tasa oficial BCV del día efectivo de pago.';
 
   const DEFAULT_CONFIG = {
-    nombreContratista: 'Jaime Zerpa — Servicios de Instalación',
+    nombreContratista: '',
     telefono: '',
+    notaDefault: DEFAULT_NOTA,
     jornalLider: 65,
     jornalElectricista: 48,
     jornalAyudante: 32,
@@ -1479,6 +1428,17 @@
       { id: 'remoto', nombre: 'Zona Remota / Petrolera', esLocal: false, desayuno: 10, almuerzo: 16, cena: 14, hospedaje: 75 }
     ]
   };
+
+  const QUICK_ACTIVITIES = [
+    'Acarreo y montaje',
+    'Canalización',
+    'Tendido de cableado',
+    'Tablero / ATS',
+    'Banco de baterías',
+    'Montaje solar en techo',
+    'Conexionado y pruebas',
+    'Limpieza y entrega'
+  ];
 
   const QUICK_EQUIP = [
     { nombre: 'Andamios', tarifa: 15 },
@@ -1496,8 +1456,6 @@
     { id: 'calor', label: 'Difícil Acceso', pct: 10 }
   ];
 
-  const QUICK_TASKS = ['Acarreo y montaje', 'Canalización', 'Cableado', 'Tablero / Conexión', 'Techo / Solar', 'Remates'];
-
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function uid() { return 'id_' + Math.random().toString(36).slice(2, 9); }
 
@@ -1514,29 +1472,38 @@
     return clone(DEFAULT_CONFIG);
   }
 
-  function createEmptyJob(cfg) {
+  // EVERYTHING STARTS STRICTLY AT ZERO ($0.00)
+  function createZeroJob(cfg) {
     return {
       id: uid(),
       titulo: '',
       cliente: '',
       sitio: '',
-      esLocal: true,
-      notas: 'Incluye mano de obra calificada, herramientas básicas y traslados. No incluye materiales eléctricos ni obra civil. Forma de pago: 50% al iniciar y 50% al entregar.',
+      esForaneo: false,
+      notas: (cfg && cfg.notaDefault && cfg.notaDefault.trim()) ? cfg.notaDefault : DEFAULT_NOTA,
       config: clone(cfg),
-      days: [
-        { id: uid(), tarea: 'Acarreo y montaje de equipos', lider: 1, electricistas: 1, ayudantes: 2, modalidad: 'normal', pernocta: false },
-        { id: uid(), tarea: 'Canalización y cableado', lider: 1, electricistas: 2, ayudantes: 1, modalidad: 'normal', pernocta: false }
-      ],
+      movilizacion: { activa: false, duracion: 0.5, lider: 0, electricistas: 0, ayudantes: 0, pernocta: true },
+      desmovilizacion: { activa: false, duracion: 0.5, lider: 0, electricistas: 0, ayudantes: 0 },
+      activities: [],
       difficulties: [],
-      tools: { modo: 'dia', valor: 12, equipos: [] },
-      vehicle: { usarPropio: true, modoFuel: 'km', kmTotales: 60, fuelDirecto: 15, diasUso: 2, peajes: 0, flete: 0 },
-      viaticos: { zonaId: 'local', desayuno: false, almuerzo: true, cena: false, hospedaje: false },
-      finance: { pctImprevistos: 10, pctGanancia: 25, tasaBCV: 65.00, redondeo: '5' }
+      tools: { usarBasica: false, modo: 'dia', valor: 12, equipos: [] },
+      vehicle: { usarPropio: false, modoFuel: 'km', kmTotales: 0, fuelDirecto: 0, diasUso: 0, peajes: 0, flete: 0 },
+      viaticos: { zonaId: 'local', desayuno: false, almuerzo: false, cena: false, hospedaje: false },
+      finance: { pctImprevistos: 0, pctGanancia: 0, tasaBCV: 0, redondeo: 'exacto' }
     };
   }
 
   let masterConfig = loadConfig();
-  let job = loadDraft() || createEmptyJob(masterConfig);
+  let job = loadDraft() || createZeroJob(masterConfig);
+  if (!job.notas || !job.notas.trim()) {
+    job.notas = (masterConfig.notaDefault && masterConfig.notaDefault.trim()) ? masterConfig.notaDefault : DEFAULT_NOTA;
+  }
+  if (!job.config.notaDefault || !job.config.notaDefault.trim()) {
+    job.config.notaDefault = (masterConfig.notaDefault && masterConfig.notaDefault.trim()) ? masterConfig.notaDefault : DEFAULT_NOTA;
+  }
+  let currentMode = 'wizard'; // 'wizard' | 'saved' | 'rates'
+  let currentStep = 1;
+  let pendingStepTarget = null;
 
   function loadDraft() {
     try {
@@ -1556,7 +1523,7 @@
 
   function setSavedJobs(arr) {
     try { localStorage.setItem(KEY_SAVED, JSON.stringify(arr)); } catch (e) {}
-    updateSavedBadge();
+    updateSavedCount();
   }
 
   function getActiveZone() {
@@ -1566,54 +1533,102 @@
   // =========================================================================
   // CALCULATION ENGINE
   // =========================================================================
+  function calcCrewDayCost(lider, elec, ayud, cfg) {
+    return (Math.max(0, Number(lider) || 0) * (cfg.jornalLider || 0))
+      + (Math.max(0, Number(elec) || 0) * (cfg.jornalElectricista || 0))
+      + (Math.max(0, Number(ayud) || 0) * (cfg.jornalAyudante || 0));
+  }
+
   function compute() {
     const cfg = job.config;
     const z = getActiveZone();
 
-    let totalPersonasDia = 0;
-    let totalNochesPersona = 0;
-    let moLiderBase = 0;
-    let moAjenoBase = 0;
+    let totalDiasActividades = 0;
+    let totalDiasMovDesmov = 0;
+    let personasDiaAct = 0;
+    let personasDiaMov = 0;
+    let personasDiaDesmov = 0;
+    let nochesPersonaAct = 0;
+    let nochesPersonaMov = 0;
 
-    const dayDetails = job.days.map(d => {
-      const nL = Math.max(0, Number(d.lider) || 0);
-      const nE = Math.max(0, Number(d.electricistas) || 0);
-      const nA = Math.max(0, Number(d.ayudantes) || 0);
+    let moLiderActBase = 0;
+    let moAjenoActBase = 0;
+
+    // 1. Activities
+    const actDetails = job.activities.map(a => {
+      const dias = Math.max(0, Number(a.dias) || 0);
+      const nL = Math.max(0, Number(a.lider) || 0);
+      const nE = Math.max(0, Number(a.electricistas) || 0);
+      const nA = Math.max(0, Number(a.ayudantes) || 0);
       const personas = nL + nE + nA;
+      const mult = a.modalidad === 'nocturno' ? (1 + (cfg.recargoNocturno || 0) / 100) : 1;
 
-      let factor = 1;
-      if (d.modalidad === 'medio') factor = 0.5;
-      else if (d.modalidad === 'nocturno') factor = 1 + (cfg.recargoNocturno || 0) / 100;
+      const moLider = nL * (cfg.jornalLider || 0) * dias * mult;
+      const moAjeno = (nE * (cfg.jornalElectricista || 0) + nA * (cfg.jornalAyudante || 0)) * dias * mult;
+      const moTotal = moLider + moAjeno;
 
-      const moLider = nL * (cfg.jornalLider || 0) * factor;
-      const moAjeno = (nE * (cfg.jornalElectricista || 0) + nA * (cfg.jornalAyudante || 0)) * factor;
-      const moDia = moLider + moAjeno;
+      totalDiasActividades += dias;
+      personasDiaAct += personas * Math.ceil(dias);
+      const noches = job.esForaneo ? Math.max(0, Number(a.nochesHotel) || 0) : 0;
+      nochesPersonaAct += personas * noches;
 
-      totalPersonasDia += personas;
-      if (d.pernocta && !job.esLocal) totalNochesPersona += personas;
-      else if (d.pernocta && job.esLocal && job.viaticos.hospedaje) totalNochesPersona += personas;
+      moLiderActBase += moLider;
+      moAjenoActBase += moAjeno;
 
-      moLiderBase += moLider;
-      moAjenoBase += moAjeno;
-
-      return { ...d, personas, factor, moLider, moAjeno, moDia };
+      return { ...a, dias, personas, mult, moLider, moAjeno, moTotal, noches };
     });
 
-    const moBase = moLiderBase + moAjenoBase;
+    const moActBase = moLiderActBase + moAjenoActBase;
     const pctDif = job.difficulties.reduce((acc, id) => {
-      const item = DIFFICULTIES.find(x => x.id === id);
-      return acc + (item ? item.pct : 0);
+      const f = DIFFICULTIES.find(x => x.id === id);
+      return acc + (f ? f.pct : 0);
     }, 0);
+    const recargoDif = moActBase * (pctDif / 100);
+    const moActTotal = moActBase + recargoDif;
+    const moLiderActTotal = moLiderActBase * (1 + pctDif / 100);
+    const moAjenoActTotal = moAjenoActBase * (1 + pctDif / 100);
 
-    const recargoDif = moBase * (pctDif / 100);
-    const moLiderTotal = moLiderBase * (1 + pctDif / 100);
-    const moAjenoTotal = moAjenoBase * (1 + pctDif / 100);
-    const moTotal = moBase + recargoDif;
+    // 2. Mobilization & Demobilization (when Foráneo)
+    let movCost = 0, movLider = 0, movAjeno = 0, movPersonas = 0;
+    if (job.esForaneo && job.movilizacion.activa) {
+      const m = job.movilizacion;
+      const dur = Number(m.duracion) || 0;
+      movPersonas = (Number(m.lider) || 0) + (Number(m.electricistas) || 0) + (Number(m.ayudantes) || 0);
+      movLider = (Number(m.lider) || 0) * (cfg.jornalLider || 0) * dur;
+      movAjeno = ((Number(m.electricistas) || 0) * (cfg.jornalElectricista || 0) + (Number(m.ayudantes) || 0) * (cfg.jornalAyudante || 0)) * dur;
+      movCost = movLider + movAjeno;
+      totalDiasMovDesmov += dur;
+      personasDiaMov = movPersonas;
+      if (m.pernocta) nochesPersonaMov = movPersonas;
+    }
 
-    const totalDias = job.days.length;
-    const herrBasica = job.tools.modo === 'pct'
-      ? moTotal * (Math.max(0, job.tools.valor || 0) / 100)
-      : totalDias * Math.max(0, job.tools.valor || 0);
+    let desmovCost = 0, desmovLider = 0, desmovAjeno = 0, desmovPersonas = 0;
+    if (job.esForaneo && job.desmovilizacion.activa) {
+      const dm = job.desmovilizacion;
+      const dur = Number(dm.duracion) || 0;
+      desmovPersonas = (Number(dm.lider) || 0) + (Number(dm.electricistas) || 0) + (Number(dm.ayudantes) || 0);
+      desmovLider = (Number(dm.lider) || 0) * (cfg.jornalLider || 0) * dur;
+      desmovAjeno = ((Number(dm.electricistas) || 0) * (cfg.jornalElectricista || 0) + (Number(dm.ayudantes) || 0) * (cfg.jornalAyudante || 0)) * dur;
+      desmovCost = desmovLider + desmovAjeno;
+      totalDiasMovDesmov += dur;
+      personasDiaDesmov = desmovPersonas;
+    }
+
+    const moMovDesmovTotal = movCost + desmovCost;
+    const moTotalGeneral = moActTotal + moMovDesmovTotal;
+    const moLiderGeneral = moLiderActTotal + movLider + desmovLider;
+    const moAjenoGeneral = moAjenoActTotal + movAjeno + desmovAjeno;
+
+    const totalDiasGeneral = totalDiasActividades + totalDiasMovDesmov;
+    const totalPersonasDia = personasDiaAct + personasDiaMov + personasDiaDesmov;
+    const totalNochesPersona = nochesPersonaAct + nochesPersonaMov;
+
+    // 3. Tools & Equipment
+    const herrBasica = job.tools.usarBasica
+      ? (job.tools.modo === 'pct'
+          ? moTotalGeneral * (Math.max(0, job.tools.valor || 0) / 100)
+          : Math.ceil(totalDiasActividades) * Math.max(0, job.tools.valor || 0))
+      : 0;
 
     let eqEspeciales = 0;
     const eqDetails = job.tools.equipos.map(e => {
@@ -1623,6 +1638,7 @@
     });
     const equiposTotal = herrBasica + eqEspeciales;
 
+    // 4. Vehicle & Transport
     const v = job.vehicle;
     const fuelUSD = v.modoFuel === 'km'
       ? (Math.max(0, v.kmTotales || 0) / Math.max(1, cfg.kmPorLitro || 1)) * Math.max(0, cfg.precioLitro || 0)
@@ -1633,6 +1649,7 @@
     const flete = Math.max(0, v.flete || 0);
     const vehiculoTotal = vehPropioTotal + peajes + flete;
 
+    // 5. Viáticos & Hotel
     const vt = job.viaticos;
     const desUSD = vt.desayuno ? totalPersonasDia * Math.max(0, z.desayuno || 0) : 0;
     const almUSD = vt.almuerzo ? totalPersonasDia * Math.max(0, z.almuerzo || 0) : 0;
@@ -1640,28 +1657,35 @@
     const hospUSD = vt.hospedaje ? totalNochesPersona * Math.max(0, z.hospedaje || 0) : 0;
     const viaticosTotal = desUSD + almUSD + cenUSD + hospUSD;
 
-    const subtotalCostos = moTotal + equiposTotal + vehiculoTotal + viaticosTotal;
+    // 6. Totals & Profit
+    const subtotalCostos = moTotalGeneral + equiposTotal + vehiculoTotal + viaticosTotal;
     const imprevistos = subtotalCostos * (Math.max(0, job.finance.pctImprevistos || 0) / 100);
     const costoTotal = subtotalCostos + imprevistos;
     const gananciaBase = costoTotal * (Math.max(0, job.finance.pctGanancia || 0) / 100);
     const precioExacto = costoTotal + gananciaBase;
 
     let precioFinal = precioExacto;
-    if (job.finance.redondeo === '5') precioFinal = Math.ceil(precioExacto / 5) * 5;
-    else if (job.finance.redondeo === '10') precioFinal = Math.ceil(precioExacto / 10) * 10;
+    if (precioFinal > 0) {
+      if (job.finance.redondeo === '5') precioFinal = Math.ceil(precioExacto / 5) * 5;
+      else if (job.finance.redondeo === '10') precioFinal = Math.ceil(precioExacto / 10) * 10;
+    }
 
     const gananciaFinal = precioFinal - costoTotal;
     const tasaBCV = Math.max(0, Number(job.finance.tasaBCV) || 0);
     const precioBs = precioFinal * tasaBCV;
 
-    const gastosDesembolsar = moAjenoTotal + equiposTotal + vehiculoTotal + viaticosTotal + imprevistos;
-    const quedaEnMano = moLiderTotal + gananciaFinal;
+    const gastosDesembolsar = moAjenoGeneral + equiposTotal + vehiculoTotal + viaticosTotal + imprevistos;
+    const quedaEnMano = moLiderGeneral + gananciaFinal;
 
     return {
       zona: z,
-      totalDias, totalPersonasDia, totalNochesPersona,
-      dayDetails, pctDif, recargoDif,
-      moLiderBase, moAjenoBase, moLiderTotal, moAjenoTotal, moTotal,
+      actDetails, pctDif, recargoDif,
+      moActTotal, movCost, desmovCost, moMovDesmovTotal,
+      movPersonas, desmovPersonas,
+      moTotalGeneral, moLiderGeneral, moAjenoGeneral,
+      totalDiasActividades, totalDiasMovDesmov, totalDiasGeneral,
+      personasDiaAct, personasDiaMov, personasDiaDesmov, totalPersonasDia,
+      nochesPersonaAct, nochesPersonaMov, totalNochesPersona,
       herrBasica, eqDetails, eqEspeciales, equiposTotal,
       fuelUSD, desgasteUSD, vehPropioTotal, peajes, flete, vehiculoTotal,
       desUSD, almUSD, cenUSD, hospUSD, viaticosTotal,
@@ -1674,18 +1698,12 @@
   // =========================================================================
   // FORMATTERS & TOAST
   // =========================================================================
-  function fmtUSD(v) {
-    return '$' + (Number(v) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
-  function fmtUSD0(v) {
-    return '$' + (Number(v) || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-  }
-  function fmtBs(v) {
-    return 'Bs ' + (Number(v) || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
-  function esc(s) {
-    return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-  }
+  function fmtUSD(v) { return '$' + (Number(v) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function fmtUSD0(v) { return '$' + (Number(v) || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
+  function fmtBs(v) { return 'Bs ' + (Number(v) || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function fmtDias(d) { return (Number(d) || 0) % 1 === 0 ? String(d) : Number(d).toFixed(1); }
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
   function toast(msg) {
     const el = document.getElementById('toast');
     el.textContent = msg;
@@ -1695,141 +1713,347 @@
   }
 
   // =========================================================================
+  // NAVIGATION & STEPPER
+  // =========================================================================
+  function openMode(mode) {
+    currentMode = mode;
+    document.getElementById('navWizardBtn').className = 'tool-pill' + (mode === 'wizard' ? ' active' : '');
+    document.getElementById('navSavedBtn').className = 'tool-pill' + (mode === 'saved' ? ' active' : '');
+    document.getElementById('navRatesBtn').className = 'tool-pill' + (mode === 'rates' ? ' active' : '');
+
+    document.getElementById('stepperBar').style.display = mode === 'wizard' ? 'block' : 'none';
+    document.getElementById('wizardFooter').style.display = mode === 'wizard' ? 'flex' : 'none';
+
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    if (mode === 'wizard') {
+      document.getElementById('step-' + currentStep).classList.add('active');
+      updateStepperUI();
+    } else if (mode === 'saved') {
+      renderSavedJobs();
+      document.getElementById('screen-saved').classList.add('active');
+    } else {
+      renderConfigView();
+      document.getElementById('screen-rates').classList.add('active');
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function goStep(step, skipConfirm = false) {
+    const target = Math.max(1, Math.min(5, step));
+    if (!skipConfirm && currentMode === 'wizard' && currentStep === 2 && target >= 3) {
+      openStep3ConfirmModal(target);
+      return;
+    }
+    currentStep = target;
+    openMode('wizard');
+    updateLiveNumbers();
+  }
+
+  function openStep3ConfirmModal(targetStep) {
+    pendingStepTarget = targetStep;
+    const res = compute();
+    const nAct = job.activities.length;
+    const sumEl = document.getElementById('confirmModalSummary');
+    if (nAct === 0) {
+      sumEl.innerHTML = `<strong>⚠️ Atención:</strong> todavía no has agregado ninguna actividad de ejecución.${job.esForaneo ? ' (Solo tienes Movilización/Desmovilización foránea).' : ''}`;
+    } else {
+      const movTxt = res.totalDiasMovDesmov > 0 ? ` + ${fmtDias(res.totalDiasMovDesmov)}d de Mov./Desmov.` : '';
+      sumEl.innerHTML = `<strong>Resumen actual:</strong> ${nAct} actividad${nAct === 1 ? '' : 'es'} (${fmtDias(res.totalDiasActividades)} día(s)${movTxt}) · Mano de obra acumulada: <strong>${fmtUSD(res.moTotalGeneral)}</strong>.`;
+    }
+    document.getElementById('confirmModal').classList.add('open');
+  }
+
+  function closeConfirmModal() {
+    pendingStepTarget = null;
+    document.getElementById('confirmModal').classList.remove('open');
+  }
+
+  function confirmProceedStep() {
+    const target = pendingStepTarget || 3;
+    closeConfirmModal();
+    goStep(target, true);
+  }
+
+  function nextStep() {
+    if (currentStep < 5) goStep(currentStep + 1);
+    else shareWhatsApp();
+  }
+
+  function prevStep() {
+    if (currentStep > 1) goStep(currentStep - 1);
+  }
+
+  function updateStepperUI() {
+    document.getElementById('stepTrackFill').style.width = (currentStep * 20) + '%';
+    document.querySelectorAll('.step-pill').forEach(p => {
+      const s = Number(p.dataset.step);
+      p.className = 'step-pill' + (s === currentStep ? ' active' : s < currentStep ? ' done' : '');
+    });
+
+    const prevBtn = document.getElementById('btnPrevStep');
+    const nextBtn = document.getElementById('btnNextStep');
+    prevBtn.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+
+    const nextLabels = {
+      1: 'Paso 2: Actividades →',
+      2: 'Paso 3: Equipos y Vehículo →',
+      3: 'Paso 4: Viáticos y Hotel →',
+      4: 'Paso 5: Ver Precio Final →',
+      5: '📲 Enviar por WhatsApp'
+    };
+    nextBtn.textContent = nextLabels[currentStep];
+    nextBtn.className = 'btn ' + (currentStep === 5 ? 'btn-wa' : 'btn-indigo');
+  }
+
+  // =========================================================================
   // RENDERING
   // =========================================================================
   function renderAll() {
     persistDraft();
-    renderJobMeta();
-    renderDays();
-    renderDifficulties();
-    renderTools();
-    renderVehicle();
-    renderViaticosControls();
-    renderFinanceControls();
+    renderStep1();
+    renderStep2();
+    renderStep3();
+    renderStep4();
+    renderStep5Controls();
     renderConfigView();
     renderSavedJobs();
     updateLiveNumbers();
+    updateStepperUI();
   }
 
-  function renderJobMeta() {
+  function renderStep1() {
     document.getElementById('jobTitulo').value = job.titulo || '';
     document.getElementById('jobCliente').value = job.cliente || '';
     document.getElementById('jobSitio').value = job.sitio || '';
-    document.getElementById('jobNotas').value = job.notas || '';
-    document.getElementById('btnScopeLocal').className = 'seg-btn blue' + (job.esLocal ? ' active' : '');
-    document.getElementById('btnScopeForaneo').className = 'seg-btn amber' + (!job.esLocal ? ' active' : '');
+    document.getElementById('choiceLocal').className = 'choice-card' + (!job.esForaneo ? ' selected-local' : '');
+    document.getElementById('choiceForaneo').className = 'choice-card' + (job.esForaneo ? ' selected-foraneo' : '');
+    document.getElementById('foraneoNotice').style.display = job.esForaneo ? 'block' : 'none';
   }
 
-  function renderDays() {
-    const c = document.getElementById('daysContainer');
+  function renderMovDesmovCard(kind) {
+    const isMov = kind === 'movilizacion';
+    const d = job[kind];
     const cfg = job.config;
-    document.getElementById('lblCountDays').textContent = `${job.days.length} día${job.days.length === 1 ? '' : 's'}`;
+    const prefix = isMov ? 'mov' : 'desmov';
 
-    if (job.days.length === 0) {
-      c.innerHTML = `<div class="card c-blue"><div class="card-body" style="text-align:center; color:var(--muted);">Agrega al menos un día de trabajo.</div></div>`;
-      return;
+    return `
+      <div class="act-card ${prefix}">
+        <div class="act-head">
+          <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+            <span class="tag ${isMov ? 'tag-amber' : 'tag-teal'}">${isMov ? 'Movilización (Ida)' : 'Desmovilización (Retorno)'}</span>
+            <label style="font-size:12px; font-weight:700; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" ${d.activa ? 'checked' : ''} onchange="updateMov('${kind}', 'activa', this.checked)" />
+              Incluir
+            </label>
+          </div>
+          ${d.activa && job.activities.length > 0 ? `<button class="btn btn-outline btn-sm" style="min-height:30px; padding:3px 9px; font-size:11.5px;" onclick="syncCrewToMov('${kind}')">Igualar cuadrilla</button>` : ''}
+        </div>
+        ${d.activa ? `
+          <div class="act-body">
+            <div class="field" style="margin-bottom:10px;">
+              <label>Duración del traslado (${isMov ? 'ida al sitio' : 'retorno a base'})</label>
+              <div class="seg">
+                <button class="seg-btn amber ${Number(d.duracion) === 0.5 ? 'active' : ''}" onclick="updateMov('${kind}', 'duracion', 0.5)">½ Día (0.5)</button>
+                <button class="seg-btn amber ${Number(d.duracion) === 1 ? 'active' : ''}" onclick="updateMov('${kind}', 'duracion', 1)">1 Día Completo</button>
+              </div>
+            </div>
+
+            <div class="crew-grid">
+              <div class="crew-box b-l">
+                <strong>Líder</strong>
+                <small>$${cfg.jornalLider}/d</small>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepMovCrew('${kind}', 'lider', -1)">−</button>
+                  <span class="step-val num">${d.lider}</span>
+                  <button class="step-btn" onclick="stepMovCrew('${kind}', 'lider', 1)">+</button>
+                </div>
+              </div>
+              <div class="crew-box b-e">
+                <strong>Electricistas</strong>
+                <small>$${cfg.jornalElectricista}/d</small>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepMovCrew('${kind}', 'electricistas', -1)">−</button>
+                  <span class="step-val num">${d.electricistas}</span>
+                  <button class="step-btn" onclick="stepMovCrew('${kind}', 'electricistas', 1)">+</button>
+                </div>
+              </div>
+              <div class="crew-box b-a">
+                <strong>Ayudantes</strong>
+                <small>$${cfg.jornalAyudante}/d</small>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepMovCrew('${kind}', 'ayudantes', -1)">−</button>
+                  <span class="step-val num">${d.ayudantes}</span>
+                  <button class="step-btn" onclick="stepMovCrew('${kind}', 'ayudantes', 1)">+</button>
+                </div>
+              </div>
+            </div>
+
+            ${isMov ? `
+              <label style="display:flex; align-items:center; gap:8px; padding:8px 10px; background:var(--amber-soft); border-radius:10px; font-size:12.5px; font-weight:700; color:#92400e; cursor:pointer;">
+                <input type="checkbox" style="width:18px; height:18px; accent-color:var(--amber);" ${d.pernocta ? 'checked' : ''} onchange="updateMov('movilizacion', 'pernocta', this.checked)" />
+                <span>Pernoctan en hotel esa noche al llegar</span>
+              </label>
+            ` : `<p class="hint">Retorno a ciudad base (0 noches de hotel).</p>`}
+          </div>
+          <div class="act-foot">
+            <span class="hint" style="font-weight:700;">Costo ${isMov ? 'Movilización' : 'Desmovilización'}</span>
+            <strong class="num" style="font-size:15.5px; color:${isMov ? 'var(--amber)' : 'var(--teal)'};" id="${prefix}CostLbl">$0.00</strong>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function renderStep2() {
+    const movWrap = document.getElementById('movCardWrap');
+    const desmovWrap = document.getElementById('desmovCardWrap');
+
+    if (job.esForaneo) {
+      movWrap.style.display = 'block';
+      desmovWrap.style.display = 'block';
+      movWrap.innerHTML = renderMovDesmovCard('movilizacion');
+      desmovWrap.innerHTML = renderMovDesmovCard('desmovilizacion');
+    } else {
+      movWrap.style.display = 'none';
+      desmovWrap.style.display = 'none';
     }
 
-    c.innerHTML = job.days.map((d, idx) => `
-      <div class="day-card ${d.modalidad === 'nocturno' ? 'nocturno' : ''}">
-        <div class="day-head">
-          <div class="day-tags">
-            <span class="tag ${d.modalidad === 'nocturno' ? 'tag-amber' : 'tag-blue'}">Día ${idx + 1}</span>
-            <span class="tag tag-soft-blue num" id="dayPersLbl_${idx}">0 pers.</span>
-            ${d.pernocta && !job.esLocal ? `<span class="tag tag-soft-teal">Hotel</span>` : ''}
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="icon-btn" onclick="duplicateDay(${idx})" title="Duplicar día">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            </button>
-            ${job.days.length > 1 ? `
-              <button class="icon-btn del" onclick="removeDay(${idx})" title="Eliminar día">
+    const cont = document.getElementById('activitiesContainer');
+    const cfg = job.config;
+
+    if (job.activities.length === 0) {
+      cont.innerHTML = `
+        <div class="empty-card">
+          <strong>Aún no has agregado actividades ($0.00)</strong>
+          <p>Agrega paso a paso cada actividad del trabajo (ej. acarreo, canalización, cableado, conexionado) indicando cuántos días y personas requiere cada una.</p>
+          <button class="btn btn-indigo" onclick="addActivity()">+ Agregar primera actividad</button>
+        </div>
+      `;
+    } else {
+      cont.innerHTML = job.activities.map((a, idx) => `
+        <div class="act-card ${a.modalidad === 'nocturno' ? 'nocturno' : ''}">
+          <div class="act-head">
+            <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+              <span class="tag tag-blue">Actividad ${idx + 1}</span>
+              <span class="tag tag-soft-blue num" id="actMeta_${idx}">0d · 0p</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="icon-btn" onclick="duplicateActivity(${idx})" title="Duplicar">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+              <button class="icon-btn del" onclick="removeActivity(${idx})" title="Eliminar">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
               </button>
+            </div>
+          </div>
+
+          <div class="act-body">
+            <div class="field" style="margin-bottom:8px;">
+              <label>Nombre de la actividad</label>
+              <input type="text" value="${esc(a.nombre)}" placeholder="Ej. Canalización y cableado de potencia" oninput="updateActField(${idx}, 'nombre', this.value)" />
+              <div class="chips">
+                ${QUICK_ACTIVITIES.map(q => `<button class="chip soft-blue" onclick="setActName(${idx}, '${q}')">${q}</button>`).join('')}
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:10px;">
+              <label>Duración estimada (días)</label>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="seg cols-4" style="flex:1;">
+                  ${[0.5, 1, 1.5, 2].map(v => `
+                    <button class="seg-btn blue ${Number(a.dias) === v ? 'active' : ''}" onclick="setActDias(${idx}, ${v})">${v === 0.5 ? '½ d' : v + ' d'}</button>
+                  `).join('')}
+                </div>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepActDias(${idx}, -0.5)">−</button>
+                  <span class="step-val num">${fmtDias(a.dias)}</span>
+                  <button class="step-btn" onclick="stepActDias(${idx}, 0.5)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="crew-grid">
+              <div class="crew-box b-l">
+                <strong>Líder</strong>
+                <small>$${cfg.jornalLider}/d</small>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepActCrew(${idx}, 'lider', -1)">−</button>
+                  <span class="step-val num" id="actL_${idx}">${a.lider}</span>
+                  <button class="step-btn" onclick="stepActCrew(${idx}, 'lider', 1)">+</button>
+                </div>
+              </div>
+              <div class="crew-box b-e">
+                <strong>Electricistas</strong>
+                <small>$${cfg.jornalElectricista}/d</small>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepActCrew(${idx}, 'electricistas', -1)">−</button>
+                  <span class="step-val num" id="actE_${idx}">${a.electricistas}</span>
+                  <button class="step-btn" onclick="stepActCrew(${idx}, 'electricistas', 1)">+</button>
+                </div>
+              </div>
+              <div class="crew-box b-a">
+                <strong>Ayudantes</strong>
+                <small>$${cfg.jornalAyudante}/d</small>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepActCrew(${idx}, 'ayudantes', -1)">−</button>
+                  <span class="step-val num" id="actA_${idx}">${a.ayudantes}</span>
+                  <button class="step-btn" onclick="stepActCrew(${idx}, 'ayudantes', 1)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="seg" style="margin-bottom:${job.esForaneo ? '10px' : '0'};">
+              <button class="seg-btn blue ${a.modalidad === 'normal' ? 'active' : ''}" onclick="setActMod(${idx}, 'normal')">Horario Normal</button>
+              <button class="seg-btn purple ${a.modalidad === 'nocturno' ? 'active' : ''}" onclick="setActMod(${idx}, 'nocturno')">Nocturno / Finde (+${cfg.recargoNocturno}%)</button>
+            </div>
+
+            ${job.esForaneo ? `
+              <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 11px; background:var(--teal-soft); border-radius:10px;">
+                <span style="font-size:12.5px; font-weight:700; color:#115e59;">Noches de hotel en esta actividad:</span>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepActNoches(${idx}, -1)">−</button>
+                  <span class="step-val num" id="actN_${idx}">${a.nochesHotel}</span>
+                  <button class="step-btn" onclick="stepActNoches(${idx}, 1)">+</button>
+                </div>
+              </div>
             ` : ''}
           </div>
-        </div>
-        <div class="day-body">
-          <input type="text" value="${esc(d.tarea)}" placeholder="Tarea principal del Día ${idx + 1}..." oninput="updateDayField(${idx}, 'tarea', this.value)" />
-          <div class="chips-wrap">
-            ${QUICK_TASKS.map(t => `<button class="chip soft-blue" onclick="setDayTask(${idx}, '${t}')">${t}</button>`).join('')}
+
+          <div class="act-foot">
+            <span class="hint" style="font-weight:700;">Mano de obra actividad</span>
+            <strong class="num" style="font-size:15.5px; color:var(--blue);" id="actCost_${idx}">$0.00</strong>
           </div>
-
-          <div class="crew-mini-grid">
-            <div class="crew-mini-card c-l">
-              <strong>Líder / Yo</strong>
-              <small>$${cfg.jornalLider}/d</small>
-              <div class="mini-stepper">
-                <button class="step-btn" onclick="stepCrew(${idx}, 'lider', -1)">−</button>
-                <span class="step-val num" id="valLider_${idx}">${d.lider}</span>
-                <button class="step-btn" onclick="stepCrew(${idx}, 'lider', 1)">+</button>
-              </div>
-            </div>
-            <div class="crew-mini-card c-e">
-              <strong>Electricistas</strong>
-              <small>$${cfg.jornalElectricista}/d</small>
-              <div class="mini-stepper">
-                <button class="step-btn" onclick="stepCrew(${idx}, 'electricistas', -1)">−</button>
-                <span class="step-val num" id="valElec_${idx}">${d.electricistas}</span>
-                <button class="step-btn" onclick="stepCrew(${idx}, 'electricistas', 1)">+</button>
-              </div>
-            </div>
-            <div class="crew-mini-card c-a">
-              <strong>Ayudantes</strong>
-              <small>$${cfg.jornalAyudante}/d</small>
-              <div class="mini-stepper">
-                <button class="step-btn" onclick="stepCrew(${idx}, 'ayudantes', -1)">−</button>
-                <span class="step-val num" id="valAyud_${idx}">${d.ayudantes}</span>
-                <button class="step-btn" onclick="stepCrew(${idx}, 'ayudantes', 1)">+</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="seg-control cols-3">
-            <button class="seg-btn blue ${d.modalidad === 'normal' ? 'active' : ''}" onclick="setDayMod(${idx}, 'normal')">Normal</button>
-            <button class="seg-btn blue ${d.modalidad === 'medio' ? 'active' : ''}" onclick="setDayMod(${idx}, 'medio')">½ Día</button>
-            <button class="seg-btn amber ${d.modalidad === 'nocturno' ? 'active' : ''}" onclick="setDayMod(${idx}, 'nocturno')">Noct. +${cfg.recargoNocturno}%</button>
-          </div>
-
-          ${!job.esLocal ? `
-            <label style="display:flex; align-items:center; gap:9px; margin-top:11px; padding:8px 10px; background:var(--teal-soft); border-radius:10px; font-size:12.5px; font-weight:700; color:#115e59; cursor:pointer;">
-              <input type="checkbox" style="width:18px; height:18px; accent-color:var(--teal);" ${d.pernocta ? 'checked' : ''} onchange="toggleDayHotel(${idx}, this.checked)" />
-              <span>Esta cuadrilla pernocta en hotel esta noche</span>
-            </label>
-          ` : ''}
         </div>
-        <div class="day-foot">
-          <span style="font-size:12.5px; font-weight:700; color:var(--muted);">Mano de obra Día ${idx + 1}</span>
-          <strong class="num" style="font-size:16px; color:var(--blue);" id="dayCost_${idx}">$0.00</strong>
-        </div>
-      </div>
-    `).join('');
-  }
+      `).join('');
+    }
 
-  function renderDifficulties() {
     document.getElementById('difficultyChips').innerHTML = DIFFICULTIES.map(d => {
       const on = job.difficulties.includes(d.id);
-      return `<button class="chip ${on ? 'active-rose' : ''}" onclick="toggleDiff('${d.id}')">${d.label} +${d.pct}%</button>`;
+      return `<button class="chip ${on ? 'on-rose' : ''}" onclick="toggleDiff('${d.id}')">${d.label} +${d.pct}%</button>`;
     }).join('');
   }
 
-  function renderTools() {
-    document.getElementById('herrModo').value = job.tools.modo;
-    document.getElementById('herrValor').value = job.tools.valor;
+  function renderStep3() {
+    const t = job.tools;
+    document.getElementById('chkHerrBasica').checked = !!t.usarBasica;
+    document.getElementById('boxHerrBasica').className = 'switch-box' + (t.usarBasica ? ' on-orange' : '');
+    document.getElementById('herrBasicaFields').style.display = t.usarBasica ? 'block' : 'none';
+    document.getElementById('herrModo').value = t.modo;
+    document.getElementById('herrValor').value = t.valor;
 
     document.getElementById('quickEquipChips').innerHTML = QUICK_EQUIP.map(q =>
       `<button class="chip soft-orange" onclick="addQuickEquip('${q.nombre}', ${q.tarifa})">+ ${q.nombre} ($${q.tarifa}/d)</button>`
     ).join('');
 
     const list = document.getElementById('equipListContainer');
-    if (job.tools.equipos.length === 0) {
-      list.innerHTML = `<p class="hint" style="margin-bottom:8px;">Sin equipos especiales agregados.</p>`;
+    if (t.equipos.length === 0) {
+      list.innerHTML = `<p class="hint" style="margin-bottom:8px;">Sin equipos agregados ($0.00).</p>`;
     } else {
       list.innerHTML = `
         <div class="eq-row" style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:4px;">
           <span>Equipo</span><span style="text-align:right;">Días</span><span style="text-align:right;">$/Día</span><span></span>
         </div>
-        ${job.tools.equipos.map((e, i) => `
+        ${t.equipos.map((e, i) => `
           <div class="eq-row">
             <input type="text" value="${esc(e.nombre)}" oninput="updateEquip(${i}, 'nombre', this.value)" />
             <input type="number" min="0" step="0.5" value="${e.dias}" oninput="updateEquip(${i}, 'dias', parseFloat(this.value)||0)" />
@@ -1841,12 +2065,11 @@
         `).join('')}
       `;
     }
-  }
 
-  function renderVehicle() {
     const v = job.vehicle;
     document.getElementById('chkUsarVeh').checked = !!v.usarPropio;
-    document.getElementById('vehPropioFields').style.display = v.usarPropio ? 'block' : 'none';
+    document.getElementById('boxUsarVeh').className = 'switch-box' + (v.usarPropio ? ' on-purple' : '');
+    document.getElementById('vehFields').style.display = v.usarPropio ? 'block' : 'none';
     document.getElementById('btnFuelKm').className = 'seg-btn purple' + (v.modoFuel === 'km' ? ' active' : '');
     document.getElementById('btnFuelMonto').className = 'seg-btn purple' + (v.modoFuel === 'monto' ? ' active' : '');
     document.getElementById('fuelKmBox').style.display = v.modoFuel === 'km' ? 'grid' : 'none';
@@ -1859,12 +2082,13 @@
     document.getElementById('vehFlete').value = v.flete;
   }
 
-  function renderViaticosControls() {
+  function renderStep4() {
     const sel = document.getElementById('viatZona');
     sel.innerHTML = job.config.zonas.map(z =>
       `<option value="${z.id}" ${z.id === job.viaticos.zonaId ? 'selected' : ''}>${esc(z.nombre)} (${z.esLocal ? 'Local' : 'Foráneo'})</option>`
     ).join('');
 
+    document.getElementById('lblSugScope').textContent = job.esForaneo ? 'Sitio Foráneo' : 'Ciudad Base';
     const vt = job.viaticos;
     document.getElementById('chkDes').checked = !!vt.desayuno;
     document.getElementById('chkAlm').checked = !!vt.almuerzo;
@@ -1878,16 +2102,20 @@
     document.getElementById('ovHosp').value = z.hospedaje;
   }
 
-  function renderFinanceControls() {
+  function renderStep5Controls() {
     const f = job.finance;
-    document.getElementById('pctGanancia').value = f.pctGanancia;
     document.getElementById('pctImprevistos').value = f.pctImprevistos;
-    document.getElementById('tasaBCV').value = f.tasaBCV;
+    document.getElementById('pctGanancia').value = f.pctGanancia;
+    document.getElementById('tasaBCV').value = f.tasaBCV || '';
     document.getElementById('redondeo').value = f.redondeo;
+    document.getElementById('jobNotas').value = job.notas || '';
 
-    const presets = [15, 20, 25, 30, 35];
-    document.getElementById('profitChips').innerHTML = presets.map(p =>
-      `<button class="chip ${Number(f.pctGanancia) === p ? 'active-indigo' : ''}" onclick="setProfitPreset(${p})">${p}%</button>`
+    document.getElementById('impChips').innerHTML = [0, 5, 10, 15].map(p =>
+      `<button class="chip ${Number(f.pctImprevistos) === p ? 'on-indigo' : ''}" onclick="setImpPreset(${p})">${p}%</button>`
+    ).join('');
+
+    document.getElementById('profitChips').innerHTML = [0, 15, 20, 25, 30, 35].map(p =>
+      `<button class="chip ${Number(f.pctGanancia) === p ? 'on-green' : ''}" onclick="setProfitPreset(${p})">${p}%</button>`
     ).join('');
   }
 
@@ -1895,6 +2123,7 @@
     const c = job.config;
     document.getElementById('cfgNombre').value = c.nombreContratista || '';
     document.getElementById('cfgTelefono').value = c.telefono || '';
+    document.getElementById('cfgNotaDefault').value = c.notaDefault || DEFAULT_NOTA;
     document.getElementById('cfgJLider').value = c.jornalLider;
     document.getElementById('cfgJElec').value = c.jornalElectricista;
     document.getElementById('cfgJAyud').value = c.jornalAyudante;
@@ -1905,7 +2134,7 @@
 
     document.getElementById('cfgZonesContainer').innerHTML = c.zonas.map((z, i) => `
       <div style="background:var(--surface-soft); border:1px solid var(--border); border-left:4px solid var(--teal); border-radius:12px; padding:12px; margin-bottom:10px;">
-        <div style="font-weight:800; font-size:13px; color:var(--ink); margin-bottom:8px;">${esc(z.nombre)}</div>
+        <div style="font-weight:800; font-size:13px; margin-bottom:8px;">${esc(z.nombre)}</div>
         <div class="grid-2">
           <div class="field"><label>Desayuno ($)</label><input type="number" min="0" step="0.5" value="${z.desayuno}" oninput="updateZoneCfg(${i}, 'desayuno', parseFloat(this.value)||0)" /></div>
           <div class="field"><label>Almuerzo ($)</label><input type="number" min="0" step="0.5" value="${z.almuerzo}" oninput="updateZoneCfg(${i}, 'almuerzo', parseFloat(this.value)||0)" /></div>
@@ -1921,194 +2150,201 @@
     const res = compute();
     const z = res.zona;
 
-    // Header & 4-card KPI Board
-    document.getElementById('topPriceUSD').textContent = fmtUSD0(res.precioFinal);
-    document.getElementById('kpiMO').textContent = fmtUSD0(res.moTotal);
-    document.getElementById('kpiEq').textContent = fmtUSD0(res.equiposTotal);
-    document.getElementById('kpiVeh').textContent = fmtUSD0(res.vehiculoTotal);
-    document.getElementById('kpiViat').textContent = fmtUSD0(res.viaticosTotal);
+    document.getElementById('topTotalUSD').textContent = fmtUSD(res.precioFinal);
 
-    document.getElementById('badgeResumenDias').textContent = `${res.totalDias}d · ${res.totalPersonasDia}p-d`;
+    // Step 2 live outputs
+    const movEl = document.getElementById('movCostLbl');
+    if (movEl) movEl.textContent = fmtUSD(res.movCost);
+    const desmovEl = document.getElementById('desmovCostLbl');
+    if (desmovEl) desmovEl.textContent = fmtUSD(res.desmovCost);
 
-    res.dayDetails.forEach((d, idx) => {
-      const pEl = document.getElementById('dayPersLbl_' + idx);
-      const cEl = document.getElementById('dayCost_' + idx);
-      if (pEl) pEl.textContent = `${d.personas} pers.`;
-      if (cEl) cEl.textContent = fmtUSD(d.moDia);
+    res.actDetails.forEach((a, i) => {
+      const m = document.getElementById('actMeta_' + i);
+      const c = document.getElementById('actCost_' + i);
+      if (m) m.textContent = `${fmtDias(a.dias)}d · ${a.personas}p`;
+      if (c) c.textContent = fmtUSD(a.moTotal);
     });
     document.getElementById('lblDifExtra').textContent = '+' + fmtUSD(res.recargoDif);
 
-    // Gastos subtotals
+    // Step 3 live outputs
     document.getElementById('subEquipos').textContent = fmtUSD(res.equiposTotal);
-    document.getElementById('lblHerrBasicaCalc').textContent = job.tools.modo === 'pct'
-      ? `Desgaste: ${job.tools.valor}% de MO = ${fmtUSD(res.herrBasica)}`
-      : `Desgaste: ${res.totalDias} días × $${job.tools.valor}/d = ${fmtUSD(res.herrBasica)}`;
+    document.getElementById('lblHerrCalc').textContent = job.tools.usarBasica
+      ? (job.tools.modo === 'pct'
+          ? `${job.tools.valor}% sobre MO = ${fmtUSD(res.herrBasica)}`
+          : `${Math.ceil(res.totalDiasActividades)} día(s) de actividades × $${job.tools.valor}/d = ${fmtUSD(res.herrBasica)}`)
+      : '';
 
     document.getElementById('subVehiculo').textContent = fmtUSD(res.vehiculoTotal);
     document.getElementById('lblFuelCalc').textContent = fmtUSD(res.fuelUSD);
     document.getElementById('lblDesgasteCalc').textContent = fmtUSD(res.desgasteUSD);
 
+    // Step 4 live outputs
     document.getElementById('subViaticos').textContent = fmtUSD(res.viaticosTotal);
-    document.getElementById('lblAutoPersonasDia').textContent = `${res.totalPersonasDia} pers-día (comidas) · ${res.totalNochesPersona} noches-pers (hotel)`;
+    const partsViat = [];
+    if (res.personasDiaMov > 0) partsViat.push(`Movilización: ${res.personasDiaMov}`);
+    partsViat.push(`Actividades: ${res.personasDiaAct}`);
+    if (res.personasDiaDesmov > 0) partsViat.push(`Desmovilización: ${res.personasDiaDesmov}`);
+    document.getElementById('lblAutoViaticosDetail').textContent =
+      `${res.totalPersonasDia} personas-día (${partsViat.join(' + ')}) · ${res.totalNochesPersona} noches-persona hotel`;
 
-    // 2x2 Viático mini-cards
     document.getElementById('valDes').textContent = fmtUSD(res.desUSD);
-    document.getElementById('subDesCalc').textContent = job.viaticos.desayuno ? `${res.totalPersonasDia}p-d × $${z.desayuno}` : 'Desactivado';
-    document.getElementById('cardDes').className = 'viatico-card' + (job.viaticos.desayuno ? ' on' : '');
+    document.getElementById('subDesCalc').textContent = job.viaticos.desayuno ? `${res.totalPersonasDia}p-d × $${z.desayuno}` : 'Sin marcar';
+    document.getElementById('cardDes').className = 'viat-card' + (job.viaticos.desayuno ? ' on' : '');
 
     document.getElementById('valAlm').textContent = fmtUSD(res.almUSD);
-    document.getElementById('subAlmCalc').textContent = job.viaticos.almuerzo ? `${res.totalPersonasDia}p-d × $${z.almuerzo}` : 'Desactivado';
-    document.getElementById('cardAlm').className = 'viatico-card' + (job.viaticos.almuerzo ? ' on' : '');
+    document.getElementById('subAlmCalc').textContent = job.viaticos.almuerzo ? `${res.totalPersonasDia}p-d × $${z.almuerzo}` : 'Sin marcar';
+    document.getElementById('cardAlm').className = 'viat-card' + (job.viaticos.almuerzo ? ' on' : '');
 
     document.getElementById('valCen').textContent = fmtUSD(res.cenUSD);
-    document.getElementById('subCenCalc').textContent = job.viaticos.cena ? `${res.totalPersonasDia}p-d × $${z.cena}` : 'Desactivado';
-    document.getElementById('cardCen').className = 'viatico-card' + (job.viaticos.cena ? ' on' : '');
+    document.getElementById('subCenCalc').textContent = job.viaticos.cena ? `${res.totalPersonasDia}p-d × $${z.cena}` : 'Sin marcar';
+    document.getElementById('cardCen').className = 'viat-card' + (job.viaticos.cena ? ' on' : '');
 
     document.getElementById('valHosp').textContent = fmtUSD(res.hospUSD);
     document.getElementById('subHospCalc').textContent = job.viaticos.hospedaje
-      ? (res.totalNochesPersona > 0 ? `${res.totalNochesPersona} noches × $${z.hospedaje}` : 'Activa hotel en días')
-      : 'No aplica';
-    document.getElementById('cardHosp').className = 'viatico-card hotel' + (job.viaticos.hospedaje ? ' on' : '');
+      ? (res.totalNochesPersona > 0 ? `${res.totalNochesPersona} noches × $${z.hospedaje}` : 'Agrega noches en Paso 2')
+      : 'Sin marcar';
+    document.getElementById('cardHosp').className = 'viat-card hotel' + (job.viaticos.hospedaje ? ' on' : '');
 
-    // Price Dashboard
+    // Step 5 live outputs
     document.getElementById('finalPriceUSD').textContent = fmtUSD(res.precioFinal);
+    const durTxt = `Duración total: ${fmtDias(res.totalDiasGeneral)} día(s)` + (res.totalDiasMovDesmov > 0 ? ` (incl. ${fmtDias(res.totalDiasMovDesmov)}d mov./desmov.)` : '');
     document.getElementById('finalPriceBs').textContent = res.tasaBCV > 0
-      ? `Ref. ${fmtBs(res.precioBs)} · BCV ${res.tasaBCV.toFixed(2)}`
-      : 'Sin tasa BCV';
+      ? `${fmtBs(res.precioBs)} (BCV ${res.tasaBCV.toFixed(2)}) · ${durTxt}`
+      : durTxt;
 
     document.getElementById('pocketLibre').textContent = fmtUSD(res.quedaEnMano);
-    document.getElementById('pocketSubLibre').textContent = `Líder ${fmtUSD0(res.moLiderTotal)} + Gan. ${fmtUSD0(res.gananciaFinal)}`;
+    document.getElementById('pocketSubLibre').textContent = `Líder ${fmtUSD0(res.moLiderGeneral)} + Gan. ${fmtUSD0(res.gananciaFinal)}`;
     document.getElementById('pocketSale').textContent = fmtUSD(res.gastosDesembolsar);
     document.getElementById('pocketSubImp').textContent = `Imprevistos: ${fmtUSD0(res.imprevistos)}`;
 
-    document.getElementById('sumCostoTotalTag').textContent = `Costo ${fmtUSD0(res.costoTotal)}`;
-    document.getElementById('sumDiasLbl').textContent = `${res.totalDias}d`;
-    document.getElementById('sumMO').textContent = fmtUSD(res.moTotal);
+    document.getElementById('sumCostoTag').textContent = `Costo ${fmtUSD0(res.costoTotal)}`;
+    document.getElementById('sumActDias').textContent = `${fmtDias(res.totalDiasActividades)}d`;
+    document.getElementById('sumActMO').textContent = fmtUSD(res.moActTotal);
+    document.getElementById('sumMovDias').textContent = `${fmtDias(res.totalDiasMovDesmov)}d`;
+    document.getElementById('sumMovMO').textContent = fmtUSD(res.moMovDesmovTotal);
     document.getElementById('sumEq').textContent = fmtUSD(res.equiposTotal);
     document.getElementById('sumVeh').textContent = fmtUSD(res.vehiculoTotal);
     document.getElementById('sumViat').textContent = fmtUSD(res.viaticosTotal);
     document.getElementById('sumImpPct').textContent = job.finance.pctImprevistos;
     document.getElementById('sumImp').textContent = fmtUSD(res.imprevistos);
     document.getElementById('sumGanancia').textContent = fmtUSD(res.gananciaFinal);
-
-    const tot = Math.max(0.01, res.precioFinal);
-    const segs = [
-      { label: 'Mano Obra', val: res.moTotal, color: '#0284c7' },
-      { label: 'Equipos', val: res.equiposTotal, color: '#ea580c' },
-      { label: 'Vehíc./Viát./Imp.', val: res.vehiculoTotal + res.viaticosTotal + res.imprevistos, color: '#7c3aed' },
-      { label: 'Ganancia', val: res.gananciaFinal, color: '#059669' }
-    ];
-    document.getElementById('priceBarTrack').innerHTML = segs.map(s =>
-      `<div style="width:${Math.max(0, s.val / tot * 100).toFixed(1)}%; background:${s.color};"></div>`
-    ).join('');
-    document.getElementById('priceBarLegend').innerHTML = segs.map(s =>
-      `<div><span class="legend-dot" style="background:${s.color};"></span>${s.label}: <strong>${Math.round(s.val / tot * 100)}%</strong></div>`
-    ).join('');
   }
 
   // =========================================================================
   // INTERACTIONS
   // =========================================================================
-  function switchView(name) {
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-    document.getElementById('view-' + name).classList.add('active');
-    document.querySelector(`.nav-item[data-view="${name}"]`).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    updateLiveNumbers();
-  }
-
   function updateJob(k, v) { job[k] = v; updateLiveNumbers(); }
 
-  function setScope(isLocal) {
-    job.esLocal = isLocal;
-    if (isLocal) {
-      job.viaticos.zonaId = (job.config.zonas.find(z => z.esLocal) || job.config.zonas[0]).id;
-      job.viaticos.desayuno = false;
-      job.viaticos.almuerzo = true;
-      job.viaticos.cena = job.days.some(d => d.modalidad === 'nocturno');
-      job.viaticos.hospedaje = false;
-      job.days.forEach(d => d.pernocta = false);
-      job.vehicle.kmTotales = Math.min(job.vehicle.kmTotales || 60, 100);
-    } else {
+  function selectForaneo(isForaneo) {
+    job.esForaneo = isForaneo;
+    if (isForaneo) {
+      job.movilizacion.activa = true;
+      job.desmovilizacion.activa = true;
       const fz = job.config.zonas.find(z => !z.esLocal) || job.config.zonas[0];
       job.viaticos.zonaId = fz.id;
-      job.viaticos.desayuno = true;
-      job.viaticos.almuerzo = true;
-      job.viaticos.cena = true;
-      job.viaticos.hospedaje = true;
-      job.days.forEach((d, i) => d.pernocta = (job.days.length === 1) ? true : (i < job.days.length - 1));
-      if ((job.vehicle.kmTotales || 0) < 150) job.vehicle.kmTotales = 380;
+    } else {
+      job.movilizacion.activa = false;
+      job.desmovilizacion.activa = false;
+      const lz = job.config.zonas.find(z => z.esLocal) || job.config.zonas[0];
+      job.viaticos.zonaId = lz.id;
+      job.viaticos.hospedaje = false;
     }
     renderAll();
-    toast(isLocal ? 'Modo Ciudad Base activado' : 'Modo Fuera de Ciudad activado');
+    toast(isForaneo ? 'Sitio Foráneo: Movilización y Desmovilización listas en Paso 2' : 'Ciudad Base seleccionada');
   }
 
-  function addDay() {
-    const last = job.days[job.days.length - 1];
-    job.days.push({
-      id: uid(),
-      tarea: 'Ejecución de instalación',
-      lider: last ? last.lider : 1,
-      electricistas: last ? last.electricistas : 1,
-      ayudantes: last ? last.ayudantes : 1,
-      modalidad: 'normal',
-      pernocta: false
+  function updateMov(kind, field, val) {
+    job[kind][field] = val;
+    renderStep2();
+    updateLiveNumbers();
+  }
+
+  function stepMovCrew(kind, role, delta) {
+    job[kind][role] = Math.max(0, (Number(job[kind][role]) || 0) + delta);
+    renderStep2();
+    updateLiveNumbers();
+  }
+
+  function syncCrewToMov(kind) {
+    let maxL = 0, maxE = 0, maxA = 0;
+    job.activities.forEach(a => {
+      if (a.lider > maxL) maxL = a.lider;
+      if (a.electricistas > maxE) maxE = a.electricistas;
+      if (a.ayudantes > maxA) maxA = a.ayudantes;
     });
-    if (!job.esLocal && job.days.length > 1) {
-      job.days[job.days.length - 2].pernocta = true;
-    }
-    job.vehicle.diasUso = job.days.length;
-    renderAll();
-    toast(`Día ${job.days.length} agregado`);
+    job[kind].lider = maxL;
+    job[kind].electricistas = maxE;
+    job[kind].ayudantes = maxA;
+    renderStep2();
+    updateLiveNumbers();
+    toast('Cuadrilla sincronizada con tus actividades');
   }
 
-  function duplicateDay(idx) {
-    const copy = clone(job.days[idx]);
+  function addActivity() {
+    job.difficulties = [];
+    job.activities.push({
+      id: uid(),
+      nombre: '',
+      dias: 1,
+      lider: 1,
+      electricistas: 0,
+      ayudantes: 0,
+      modalidad: 'normal',
+      nochesHotel: job.esForaneo ? 1 : 0
+    });
+    renderStep2();
+    updateLiveNumbers();
+    toast('Nueva actividad agregada (Dificultad de campo reiniciada)');
+  }
+
+  function duplicateActivity(idx) {
+    const copy = clone(job.activities[idx]);
     copy.id = uid();
-    job.days.splice(idx + 1, 0, copy);
-    job.vehicle.diasUso = job.days.length;
-    renderAll();
-    toast(`Día ${idx + 1} duplicado`);
+    job.activities.splice(idx + 1, 0, copy);
+    renderStep2();
+    updateLiveNumbers();
+    toast('Actividad duplicada');
   }
 
-  function removeDay(idx) {
-    if (job.days.length <= 1) return;
-    job.days.splice(idx, 1);
-    job.vehicle.diasUso = job.days.length;
-    renderAll();
-  }
-
-  function stepCrew(idx, role, delta) {
-    job.days[idx][role] = Math.max(0, (Number(job.days[idx][role]) || 0) + delta);
-    const mapId = { lider: 'valLider_', electricistas: 'valElec_', ayudantes: 'valAyud_' };
-    const el = document.getElementById(mapId[role] + idx);
-    if (el) el.textContent = job.days[idx][role];
+  function removeActivity(idx) {
+    job.activities.splice(idx, 1);
+    renderStep2();
     updateLiveNumbers();
   }
 
-  function updateDayField(idx, field, val) {
-    job.days[idx][field] = val;
+  function updateActField(idx, field, val) { job.activities[idx][field] = val; updateLiveNumbers(); }
+  function setActName(idx, name) { job.activities[idx].nombre = name; renderStep2(); updateLiveNumbers(); }
+
+  function setActDias(idx, val) {
+    job.activities[idx].dias = val;
+    if (job.esForaneo) job.activities[idx].nochesHotel = Math.max(0, Math.floor(val));
+    renderStep2();
     updateLiveNumbers();
   }
 
-  function toggleDayHotel(idx, checked) {
-    job.days[idx].pernocta = checked;
-    renderDays();
+  function stepActDias(idx, delta) {
+    const next = Math.max(0.5, (Number(job.activities[idx].dias) || 0.5) + delta);
+    setActDias(idx, next);
+  }
+
+  function stepActCrew(idx, role, delta) {
+    job.activities[idx][role] = Math.max(0, (Number(job.activities[idx][role]) || 0) + delta);
+    const ids = { lider: 'actL_', electricistas: 'actE_', ayudantes: 'actA_' };
+    const el = document.getElementById(ids[role] + idx);
+    if (el) el.textContent = job.activities[idx][role];
     updateLiveNumbers();
   }
 
-  function setDayTask(idx, text) {
-    job.days[idx].tarea = text;
-    renderDays();
+  function stepActNoches(idx, delta) {
+    job.activities[idx].nochesHotel = Math.max(0, (Number(job.activities[idx].nochesHotel) || 0) + delta);
+    const el = document.getElementById('actN_' + idx);
+    if (el) el.textContent = job.activities[idx].nochesHotel;
     updateLiveNumbers();
   }
 
-  function setDayMod(idx, mod) {
-    job.days[idx].modalidad = mod;
-    if (mod === 'nocturno' && job.esLocal) job.viaticos.cena = true;
-    renderDays();
-    renderViaticosControls();
+  function setActMod(idx, mod) {
+    job.activities[idx].modalidad = mod;
+    renderStep2();
     updateLiveNumbers();
   }
 
@@ -2116,88 +2352,97 @@
     const i = job.difficulties.indexOf(id);
     if (i >= 0) job.difficulties.splice(i, 1);
     else job.difficulties.push(id);
-    renderDifficulties();
+    renderStep2();
     updateLiveNumbers();
   }
 
-  function updateTools(k, v) { job.tools[k] = v; updateLiveNumbers(); }
+  // Step 3: Tools & Vehicle
+  function updateTools(k, v) {
+    job.tools[k] = v;
+    if (k === 'usarBasica') renderStep3();
+    updateLiveNumbers();
+  }
   function addQuickEquip(nombre, tarifa) {
-    job.tools.equipos.push({ nombre, dias: Math.max(1, job.days.length), tarifa });
-    renderTools();
+    const defDias = Math.max(1, Math.ceil(compute().totalDiasActividades) || 1);
+    job.tools.equipos.push({ nombre, dias: defDias, tarifa });
+    renderStep3();
     updateLiveNumbers();
     toast(`${nombre} agregado`);
   }
   function addCustomEquip() {
     job.tools.equipos.push({ nombre: 'Equipo / Alquiler', dias: 1, tarifa: 15 });
-    renderTools();
+    renderStep3();
     updateLiveNumbers();
   }
   function updateEquip(i, k, v) { job.tools.equipos[i][k] = v; updateLiveNumbers(); }
-  function removeEquip(i) { job.tools.equipos.splice(i, 1); renderTools(); updateLiveNumbers(); }
+  function removeEquip(i) { job.tools.equipos.splice(i, 1); renderStep3(); updateLiveNumbers(); }
 
   function updateVehicle(k, v) {
     job.vehicle[k] = v;
-    if (k === 'usarPropio' || k === 'modoFuel') renderVehicle();
+    if (k === 'usarPropio' && v && job.vehicle.diasUso === 0) {
+      job.vehicle.diasUso = Math.ceil(compute().totalDiasGeneral) || 0;
+    }
+    if (k === 'usarPropio' || k === 'modoFuel') renderStep3();
     updateLiveNumbers();
   }
 
-  function updateViaticos(k, v) { job.viaticos[k] = v; updateLiveNumbers(); }
+  // Step 4: Viáticos
   function changeViaticosZone(zonaId) {
     job.viaticos.zonaId = zonaId;
-    const z = getActiveZone();
-    job.esLocal = !!z.esLocal;
-    if (z.esLocal) {
-      job.viaticos.desayuno = false;
-      job.viaticos.almuerzo = true;
-      job.viaticos.cena = job.days.some(d => d.modalidad === 'nocturno');
-      job.viaticos.hospedaje = false;
-      job.days.forEach(d => d.pernocta = false);
-    } else {
+    renderStep4();
+    updateLiveNumbers();
+  }
+  function updateViaticos(k, v) { job.viaticos[k] = v; updateLiveNumbers(); }
+  function suggestViaticosForZone() {
+    if (job.esForaneo) {
       job.viaticos.desayuno = true;
       job.viaticos.almuerzo = true;
       job.viaticos.cena = true;
       job.viaticos.hospedaje = true;
-      job.days.forEach((d, i) => d.pernocta = (job.days.length === 1) ? true : (i < job.days.length - 1));
+    } else {
+      job.viaticos.desayuno = false;
+      job.viaticos.almuerzo = true;
+      job.viaticos.cena = job.activities.some(a => a.modalidad === 'nocturno');
+      job.viaticos.hospedaje = false;
     }
-    renderAll();
+    renderStep4();
+    updateLiveNumbers();
+    toast('Viáticos sugeridos aplicados');
   }
-
   function updateActiveZonePrice(field, val) {
-    const z = getActiveZone();
-    z[field] = val;
+    getActiveZone()[field] = val;
     renderConfigView();
     updateLiveNumbers();
   }
 
+  // Step 5: Finance
   function updateFinance(k, v) {
     job.finance[k] = v;
-    if (k === 'pctGanancia') renderFinanceControls();
+    if (k === 'pctImprevistos' || k === 'pctGanancia') renderStep5Controls();
     updateLiveNumbers();
   }
-  function setProfitPreset(p) {
-    job.finance.pctGanancia = p;
-    renderFinanceControls();
-    updateLiveNumbers();
-  }
+  function setImpPreset(p) { job.finance.pctImprevistos = p; renderStep5Controls(); updateLiveNumbers(); }
+  function setProfitPreset(p) { job.finance.pctGanancia = p; renderStep5Controls(); updateLiveNumbers(); }
 
+  // Config
   function updateConfig(k, v) {
     job.config[k] = v;
-    if (['jornalLider','jornalElectricista','jornalAyudante','recargoNocturno'].includes(k)) renderDays();
-    if (k === 'desgasteVehDia') document.getElementById('lblDesgasteUnit').textContent = v;
+    renderStep2();
+    renderStep3();
     updateLiveNumbers();
   }
   function updateZoneCfg(idx, field, val) {
     job.config.zonas[idx][field] = val;
-    if (job.config.zonas[idx].id === job.viaticos.zonaId) renderViaticosControls();
+    renderStep4();
     updateLiveNumbers();
   }
   function saveConfigAsDefault() {
     masterConfig = clone(job.config);
     try { localStorage.setItem(KEY_CFG, JSON.stringify(masterConfig)); } catch (e) {}
-    toast('Tarifas guardadas');
+    toast('Tarifas guardadas como predeterminadas');
   }
   function resetFactoryConfig() {
-    if (!confirm('¿Restablecer tus tarifas a los valores iniciales?')) return;
+    if (!confirm('¿Restablecer las tarifas a los valores iniciales?')) return;
     job.config = clone(DEFAULT_CONFIG);
     masterConfig = clone(DEFAULT_CONFIG);
     try { localStorage.setItem(KEY_CFG, JSON.stringify(masterConfig)); } catch (e) {}
@@ -2205,75 +2450,36 @@
     toast('Tarifas restablecidas');
   }
 
-  // =========================================================================
-  // EXAMPLES & RESET
-  // =========================================================================
-  function resetJob() {
-    if (!confirm('¿Crear un presupuesto nuevo en blanco?')) return;
-    job = createEmptyJob(masterConfig);
+  function resetToZero() {
+    if (!confirm('¿Reiniciar toda la cotización a $0.00?')) return;
+    job = createZeroJob(masterConfig);
+    currentStep = 1;
     renderAll();
-    switchView('dias');
-    toast('Nuevo presupuesto listo');
-  }
-
-  function loadExampleLocal() {
-    job = createEmptyJob(masterConfig);
-    job.titulo = 'Instalación UPS 40 kVA + Banco de Baterías';
-    job.cliente = 'Clínica / Empresa Local';
-    job.sitio = 'Caracas';
-    job.esLocal = true;
-    job.days = [
-      { id: uid(), tarea: 'Acarreo pesado y posicionamiento UPS + racks', lider: 1, electricistas: 1, ayudantes: 3, modalidad: 'normal', pernocta: false },
-      { id: uid(), tarea: 'Canalización y cableado de potencia', lider: 1, electricistas: 2, ayudantes: 1, modalidad: 'normal', pernocta: false },
-      { id: uid(), tarea: 'Conexión final en ventana nocturna', lider: 1, electricistas: 1, ayudantes: 0, modalidad: 'nocturno', pernocta: false }
-    ];
-    job.difficulties = ['acarreo'];
-    job.tools = { modo: 'dia', valor: 15, equipos: [{ nombre: 'Ponchadora Hidr.', dias: 2, tarifa: 15 }] };
-    job.vehicle = { usarPropio: true, modoFuel: 'km', kmTotales: 75, fuelDirecto: 15, diasUso: 3, peajes: 0, flete: 0 };
-    job.viaticos = { zonaId: 'local', desayuno: false, almuerzo: true, cena: true, hospedaje: false };
-    renderAll();
-    toast('Ejemplo Local cargado');
-  }
-
-  function loadExampleForaneo() {
-    job = createEmptyJob(masterConfig);
-    job.titulo = 'Instalación Generador 150 kVA + ATS';
-    job.cliente = 'Planta Industrial Interior';
-    job.sitio = 'Valencia';
-    job.esLocal = false;
-    job.days = [
-      { id: uid(), tarea: 'Traslado, descarga y montaje ATS + canalización', lider: 1, electricistas: 2, ayudantes: 2, modalidad: 'normal', pernocta: true },
-      { id: uid(), tarea: 'Tendido de acometida de potencia y tierra', lider: 1, electricistas: 2, ayudantes: 2, modalidad: 'normal', pernocta: true },
-      { id: uid(), tarea: 'Cableado de control, remates y fijaciones', lider: 1, electricistas: 2, ayudantes: 1, modalidad: 'normal', pernocta: true },
-      { id: uid(), tarea: 'Apoyo a pruebas y retorno', lider: 1, electricistas: 1, ayudantes: 0, modalidad: 'medio', pernocta: false }
-    ];
-    job.difficulties = ['acarreo'];
-    job.tools = {
-      modo: 'dia',
-      valor: 15,
-      equipos: [
-        { nombre: 'Rotomartillo', dias: 2, tarifa: 12 },
-        { nombre: 'Andamios', dias: 2, tarifa: 15 }
-      ]
-    };
-    job.vehicle = { usarPropio: true, modoFuel: 'km', kmTotales: 420, fuelDirecto: 40, diasUso: 4, peajes: 16, flete: 0 };
-    job.viaticos = { zonaId: 'cercano', desayuno: true, almuerzo: true, cena: true, hospedaje: true };
-    renderAll();
-    toast('Ejemplo Foráneo cargado');
+    openMode('wizard');
+    toast('Cotización reiniciada en $0.00');
   }
 
   // =========================================================================
-  // WHATSAPP, COPY, PDF & HISTORY
+  // WHATSAPP, COPY, PDF & SAVED HISTORY
   // =========================================================================
   function buildClientQuoteText() {
     const res = compute();
     const c = job.config;
-    const header = c.nombreContratista ? `*${c.nombreContratista}*\n` : '*Cotizador de Jaime Zerpa*\n';
+    const header = c.nombreContratista ? `*${c.nombreContratista}*\n` : '*Cotizador de Instalaciones*\n';
     const tel = c.telefono ? `Tel: ${c.telefono}\n` : '';
-    const tareas = job.days.map((d, i) => `• Día ${i + 1}: ${d.tarea || 'Ejecución'} (${d.modalidad === 'medio' ? '½ día' : d.modalidad === 'nocturno' ? 'turno nocturno' : 'jornada completa'})`).join('\n');
+    const lines = [];
+    if (job.esForaneo && job.movilizacion.activa) {
+      lines.push(`• Movilización (ida): ${job.movilizacion.duracion === 0.5 ? '½ día' : '1 día'}`);
+    }
+    res.actDetails.forEach((a, i) => {
+      lines.push(`• ${a.nombre || 'Actividad ' + (i + 1)}: ${fmtDias(a.dias)} día(s)${a.modalidad === 'nocturno' ? ' (nocturno/finde)' : ''}`);
+    });
+    if (job.esForaneo && job.desmovilizacion.activa) {
+      lines.push(`• Desmovilización (retorno): ${job.desmovilizacion.duracion === 0.5 ? '½ día' : '1 día'}`);
+    }
     const bsLine = res.tasaBCV > 0 ? `\nRef. Bolívares (BCV ${res.tasaBCV.toFixed(2)}): *${fmtBs(res.precioBs)}*` : '';
 
-    return `${header}${tel}\n*COTIZACIÓN DE SERVICIO*\n*Trabajo:* ${job.titulo || 'Instalación Eléctrica'}\n${job.cliente ? `*Cliente:* ${job.cliente}\n` : ''}${job.sitio ? `*Ubicación:* ${job.sitio}\n` : ''}*Duración estimada:* ${res.totalDias} día${res.totalDias === 1 ? '' : 's'}\n\n*Plan de ejecución:*\n${tareas}\n\n*TOTAL DEL SERVICIO: ${fmtUSD(res.precioFinal)}*${bsLine}\n\n*Condiciones:*\n${job.notas || 'Sujeto a inspección en sitio.'}`;
+    return `${header}${tel}\n*COTIZACIÓN DE INSTALACIÓN*\n*Servicio:* ${job.titulo || 'Instalación'}\n${job.cliente ? `*Cliente:* ${job.cliente}\n` : ''}${job.sitio ? `*Ubicación:* ${job.sitio} (${job.esForaneo ? 'Foráneo' : 'Local'})\n` : ''}*Duración estimada:* ${fmtDias(res.totalDiasGeneral)} día(s)\n\n*Actividades contempladas:*\n${lines.join('\n') || '• Servicio de instalación'}\n\n*TOTAL DEL SERVICIO: ${fmtUSD(res.precioFinal)}*${bsLine}${job.notas ? `\n\n*Condiciones:*\n${job.notas}` : ''}`;
   }
 
   function shareWhatsApp() {
@@ -2281,12 +2487,12 @@
   }
 
   function copyQuoteText() {
-    const text = buildClientQuoteText();
+    const txt = buildClientQuoteText();
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(() => toast('Cotización copiada'));
+      navigator.clipboard.writeText(txt).then(() => toast('Cotización copiada'));
     } else {
       const ta = document.createElement('textarea');
-      ta.value = text;
+      ta.value = txt;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
@@ -2300,67 +2506,60 @@
     const c = job.config;
     const sheet = document.getElementById('printSheet');
 
+    const rowsHtml = [];
+    if (job.esForaneo && job.movilizacion.activa) {
+      const m = job.movilizacion;
+      rowsHtml.push(`<tr><td>Movilización (Ida)</td><td>${m.duracion === 0.5 ? '½ día' : '1 día'}</td>${mode === 'interno' ? `<td>${m.lider}L/${m.electricistas}E/${m.ayudantes}A</td><td class="r">${fmtUSD(res.movCost)}</td>` : '<td>Traslado a sitio</td>'}</tr>`);
+    }
+    res.actDetails.forEach((a, i) => {
+      rowsHtml.push(`<tr><td>${esc(a.nombre || 'Actividad ' + (i + 1))}</td><td>${fmtDias(a.dias)} día(s)</td>${mode === 'interno' ? `<td>${a.lider}L/${a.electricistas}E/${a.ayudantes}A${a.modalidad === 'nocturno' ? ' (Noct.)' : ''}</td><td class="r">${fmtUSD(a.moTotal)}</td>` : `<td>${a.modalidad === 'nocturno' ? 'Nocturno / Finde' : 'Horario normal'}</td>`}</tr>`);
+    });
+    if (job.esForaneo && job.desmovilizacion.activa) {
+      const dm = job.desmovilizacion;
+      rowsHtml.push(`<tr><td>Desmovilización (Retorno)</td><td>${dm.duracion === 0.5 ? '½ día' : '1 día'}</td>${mode === 'interno' ? `<td>${dm.lider}L/${dm.electricistas}E/${dm.ayudantes}A</td><td class="r">${fmtUSD(res.desmovCost)}</td>` : '<td>Retorno a base</td>'}</tr>`);
+    }
+
     if (mode === 'cliente') {
       sheet.innerHTML = `
-        <h2>${esc(c.nombreContratista || 'Cotizador de Jaime Zerpa')}</h2>
+        <h2>${esc(c.nombreContratista || 'Cotizador de Instalaciones')}</h2>
         <p style="color:#64748b;">${c.telefono ? 'Tel: ' + esc(c.telefono) + ' · ' : ''}Fecha: ${new Date().toLocaleDateString('es-VE')}</p>
-        <hr style="margin:10px 0; border:none; border-top:2px solid #1e3a8a;"/>
-        <p><strong>Servicio:</strong> ${esc(job.titulo || 'Servicio de Instalación')}</p>
-        <p><strong>Cliente:</strong> ${esc(job.cliente || '—')} &nbsp;·&nbsp; <strong>Ubicación:</strong> ${esc(job.sitio || res.zona.nombre)}</p>
-        <p><strong>Duración estimada:</strong> ${res.totalDias} día${res.totalDias === 1 ? '' : 's'}</p>
-
+        <hr style="margin:10px 0; border:none; border-top:2px solid #0f294a;"/>
+        <p><strong>Servicio:</strong> ${esc(job.titulo || 'Instalación')}</p>
+        <p><strong>Cliente:</strong> ${esc(job.cliente || '—')} · <strong>Ubicación:</strong> ${esc(job.sitio || res.zona.nombre)} (${job.esForaneo ? 'Foráneo' : 'Ciudad Base'})</p>
+        <p><strong>Duración estimada:</strong> ${fmtDias(res.totalDiasGeneral)} día(s)</p>
         <table>
-          <thead><tr><th>Día</th><th>Actividad</th><th>Jornada</th></tr></thead>
-          <tbody>
-            ${res.dayDetails.map((d, i) => `
-              <tr>
-                <td>Día ${i + 1}</td>
-                <td>${esc(d.tarea || 'Instalación')}</td>
-                <td>${d.modalidad === 'medio' ? 'Medio día' : d.modalidad === 'nocturno' ? 'Nocturno / Finde' : 'Normal'}</td>
-              </tr>
-            `).join('')}
-          </tbody>
+          <thead><tr><th>Actividad</th><th>Duración</th><th>Modalidad</th></tr></thead>
+          <tbody>${rowsHtml.join('') || '<tr><td colspan="3">Sin actividades</td></tr>'}</tbody>
         </table>
-
         <div style="padding:14px 16px; background:#eef2ff; border:2px solid #4338ca; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <strong style="color:#1e3a8a;">TOTAL DEL SERVICIO (USD)</strong>
-            ${res.tasaBCV > 0 ? `<div style="font-size:11px; color:#475569;">Ref. Bolívares a tasa BCV (${res.tasaBCV.toFixed(2)}): ${fmtBs(res.precioBs)}</div>` : ''}
+            <strong>TOTAL DEL SERVICIO (USD)</strong>
+            ${res.tasaBCV > 0 ? `<div style="font-size:11px; color:#475569;">Ref. BCV (${res.tasaBCV.toFixed(2)}): ${fmtBs(res.precioBs)}</div>` : ''}
           </div>
-          <div style="font-size:22px; font-weight:900; color:#1e3a8a;">${fmtUSD(res.precioFinal)}</div>
+          <div style="font-size:22px; font-weight:900;">${fmtUSD(res.precioFinal)}</div>
         </div>
-
-        <p style="margin-top:14px;"><strong>Condiciones:</strong><br/>${esc(job.notas || '')}</p>
+        ${job.notas ? `<p style="margin-top:14px;"><strong>Condiciones:</strong><br/>${esc(job.notas)}</p>` : ''}
       `;
     } else {
       sheet.innerHTML = `
-        <h2>Cotizador de Jaime Zerpa — Control de Costos</h2>
-        <p style="color:#64748b;">${esc(job.titulo || 'Presupuesto')} · Cliente: ${esc(job.cliente || '—')} · ${new Date().toLocaleDateString('es-VE')}</p>
+        <h2>Cotizador de Instalaciones — Control de Costos</h2>
+        <p style="color:#64748b;">${esc(job.titulo || 'Presupuesto')} · ${esc(job.cliente || '—')} · ${job.esForaneo ? 'Foráneo' : 'Local'} · ${new Date().toLocaleDateString('es-VE')}</p>
         <table>
-          <thead><tr><th>Día</th><th>Tarea</th><th>Líd / Elec / Ayud</th><th>Jornada</th><th class="r">MO USD</th></tr></thead>
-          <tbody>
-            ${res.dayDetails.map((d, i) => `
-              <tr>
-                <td>Día ${i + 1}</td>
-                <td>${esc(d.tarea)}</td>
-                <td>${d.lider} / ${d.electricistas} / ${d.ayudantes} (${d.personas}p)</td>
-                <td>${d.modalidad}${d.pernocta ? ' + Hotel' : ''}</td>
-                <td class="r">${fmtUSD(d.moDia)}</td>
-              </tr>
-            `).join('')}
-          </tbody>
+          <thead><tr><th>Actividad</th><th>Duración</th><th>Personal</th><th class="r">MO USD</th></tr></thead>
+          <tbody>${rowsHtml.join('') || '<tr><td colspan="4">Sin actividades</td></tr>'}</tbody>
         </table>
         <table>
           <tbody>
-            <tr><td>Mano de obra (incl. dificultad ${res.pctDif}%)</td><td class="r">${fmtUSD(res.moTotal)}</td></tr>
-            <tr><td>Equipos y herramientas</td><td class="r">${fmtUSD(res.equiposTotal)}</td></tr>
-            <tr><td>Vehículo y transporte (Comb. ${fmtUSD(res.fuelUSD)} + Desg. ${fmtUSD(res.desgasteUSD)} + Peajes/Flete ${fmtUSD(res.peajes + res.flete)})</td><td class="r">${fmtUSD(res.vehiculoTotal)}</td></tr>
-            <tr><td>Viáticos y hospedaje (${res.totalPersonasDia} pers-día · ${res.totalNochesPersona} noches-pers)</td><td class="r">${fmtUSD(res.viaticosTotal)}</td></tr>
+            <tr><td>Actividades de ejecución (incl. dificultad ${res.pctDif}%)</td><td class="r">${fmtUSD(res.moActTotal)}</td></tr>
+            <tr><td>Movilización y Desmovilización</td><td class="r">${fmtUSD(res.moMovDesmovTotal)}</td></tr>
+            <tr><td>Equipos y Herramientas</td><td class="r">${fmtUSD(res.equiposTotal)}</td></tr>
+            <tr><td>Vehículo y Transporte</td><td class="r">${fmtUSD(res.vehiculoTotal)}</td></tr>
+            <tr><td>Viáticos y Hospedaje (${res.totalPersonasDia} pers-día · ${res.totalNochesPersona} noches-pers)</td><td class="r">${fmtUSD(res.viaticosTotal)}</td></tr>
             <tr><td>Imprevistos (${job.finance.pctImprevistos}%)</td><td class="r">${fmtUSD(res.imprevistos)}</td></tr>
             <tr><td><strong>COSTO TOTAL</strong></td><td class="r"><strong>${fmtUSD(res.costoTotal)}</strong></td></tr>
-            <tr><td>Ganancia neta</td><td class="r">${fmtUSD(res.gananciaFinal)}</td></tr>
+            <tr><td>Ganancia Neta</td><td class="r">${fmtUSD(res.gananciaFinal)}</td></tr>
             <tr><td><strong>PRECIO FINAL AL CLIENTE</strong></td><td class="r"><strong>${fmtUSD(res.precioFinal)}</strong></td></tr>
-            <tr><td>Te queda en mano (Jornal Líder ${fmtUSD(res.moLiderTotal)} + Ganancia ${fmtUSD(res.gananciaFinal)})</td><td class="r"><strong>${fmtUSD(res.quedaEnMano)}</strong></td></tr>
+            <tr><td>Te queda en mano (Jornal Líder ${fmtUSD(res.moLiderGeneral)} + Ganancia ${fmtUSD(res.gananciaFinal)})</td><td class="r"><strong>${fmtUSD(res.quedaEnMano)}</strong></td></tr>
           </tbody>
         </table>
       `;
@@ -2373,44 +2572,41 @@
     const list = getSavedJobs();
     list.unshift({
       savedAt: new Date().toLocaleString('es-VE'),
-      titulo: job.titulo || 'Trabajo sin título',
+      titulo: job.titulo || 'Instalación sin título',
       cliente: job.cliente || 'Sin cliente',
       sitio: job.sitio || res.zona.nombre,
-      esLocal: job.esLocal,
-      dias: res.totalDias,
+      esForaneo: job.esForaneo,
+      dias: res.totalDiasGeneral,
       precio: res.precioFinal,
       queda: res.quedaEnMano,
       data: clone(job)
     });
     setSavedJobs(list.slice(0, 40));
     renderSavedJobs();
-    toast('Guardado en tu teléfono');
+    toast('Cotización guardada');
   }
 
-  function updateSavedBadge() {
-    const n = getSavedJobs().length;
-    const b = document.getElementById('savedBadge');
-    b.textContent = n;
-    b.style.display = n > 0 ? 'inline-block' : 'none';
+  function updateSavedCount() {
+    document.getElementById('savedCountLbl').textContent = getSavedJobs().length;
   }
 
   function renderSavedJobs() {
     const list = getSavedJobs();
-    updateSavedBadge();
+    updateSavedCount();
     const el = document.getElementById('savedJobsList');
     if (list.length === 0) {
-      el.innerHTML = `<div class="card c-blue"><div class="card-body" style="padding:26px; text-align:center; color:var(--muted);">Aún no tienes presupuestos guardados.<br/>Pulsa <strong>Guardar</strong> para archivar tus cotizaciones.</div></div>`;
+      el.innerHTML = `<div class="empty-card"><strong>No hay cotizaciones guardadas</strong><p>Cuando termines un presupuesto, pulsa Guardar para tenerlo disponible aquí.</p></div>`;
       return;
     }
     el.innerHTML = list.map((item, i) => `
       <div class="saved-card">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
           <div>
-            <strong style="font-size:15px; color:var(--ink);">${esc(item.titulo)}</strong>
-            <div class="hint" style="margin-top:2px;">${esc(item.cliente)} · ${esc(item.sitio)}</div>
+            <strong style="font-size:15px;">${esc(item.titulo)}</strong>
+            <div class="hint">${esc(item.cliente)} · ${esc(item.sitio)}</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:7px;">
-              <span class="tag tag-soft-blue">${item.dias} día(s)</span>
-              <span class="tag ${item.esLocal ? 'tag-soft-teal' : 'tag-soft-orange'}">${item.esLocal ? 'Local' : 'Foráneo'}</span>
+              <span class="tag tag-soft-blue">${fmtDias(item.dias)} día(s)</span>
+              <span class="tag ${item.esForaneo ? 'tag-soft-orange' : 'tag-soft-green'}">${item.esForaneo ? 'Foráneo' : 'Local'}</span>
               <span class="tag tag-soft-green">Libre: ${fmtUSD0(item.queda)}</span>
             </div>
           </div>
@@ -2432,9 +2628,10 @@
     const list = getSavedJobs();
     if (!list[i]) return;
     job = clone(list[i].data);
+    currentStep = 1;
     renderAll();
-    switchView('dias');
-    toast('Presupuesto abierto');
+    openMode('wizard');
+    toast('Cotización cargada');
   }
 
   function duplicateSavedJob(i) {
@@ -2442,14 +2639,15 @@
     if (!list[i]) return;
     job = clone(list[i].data);
     job.id = uid();
-    job.titulo = (job.titulo || 'Trabajo') + ' (Copia)';
+    job.titulo = (job.titulo || 'Instalación') + ' (Copia)';
+    currentStep = 1;
     renderAll();
-    switchView('dias');
+    openMode('wizard');
     toast('Copia lista');
   }
 
   function deleteSavedJob(i) {
-    if (!confirm('¿Eliminar este presupuesto guardado?')) return;
+    if (!confirm('¿Eliminar esta cotización guardada?')) return;
     const list = getSavedJobs();
     list.splice(i, 1);
     setSavedJobs(list);
@@ -2461,7 +2659,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'cotizador_jaime_zerpa_' + (job.titulo || 'presupuesto').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 30) + '.json';
+    a.download = 'cotizador_instalaciones_' + (job.titulo || 'oferta').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 30) + '.json';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -2476,13 +2674,14 @@
     reader.onload = ev => {
       try {
         const parsed = JSON.parse(ev.target.result);
-        if (!parsed.days || !parsed.config) throw new Error('Inválido');
+        if (!Array.isArray(parsed.activities) || !parsed.config) throw new Error('Inválido');
         job = parsed;
+        currentStep = 1;
         renderAll();
-        switchView('dias');
-        toast('Respaldo cargado');
+        openMode('wizard');
+        toast('Respaldo importado');
       } catch (err) {
-        alert('Archivo no válido para Cotizador de Jaime Zerpa.');
+        alert('Archivo no válido para Cotizador de Instalaciones.');
       }
     };
     reader.readAsText(file);

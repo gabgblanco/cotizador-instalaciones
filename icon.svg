@@ -1,11 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="116" fill="#1e3a8a"/>
-  <!-- 4 colorful dashboard cards motif -->
-  <rect x="76" y="88" width="166" height="156" rx="28" fill="#3b82f6"/>
-  <rect x="270" y="88" width="166" height="156" rx="28" fill="#f59e0b"/>
-  <rect x="76" y="268" width="166" height="156" rx="28" fill="#0d9488"/>
-  <rect x="270" y="268" width="166" height="156" rx="28" fill="#10b981"/>
-  <!-- Bolt centered over cards -->
-  <circle cx="256" cy="256" r="78" fill="#ffffff"/>
-  <path d="M268 202L216 266h36l-10 46 54-64h-36l8-46z" fill="#1e3a8a"/>
+  <!-- Background -->
+  <rect width="512" height="512" rx="116" fill="#0f294a"/>
+  <circle cx="256" cy="264" r="196" fill="#1d4ed8" fill-opacity="0.32"/>
+
+  <!-- Electrician Shoulders & Work Shirt -->
+  <path d="M112 448c0-74 62-122 144-122s144 48 144 122v22H112v-22z" fill="#0284c7"/>
+
+  <!-- High-Vis Safety Vest Stripes -->
+  <path d="M174 334l22 136h34l-14-142c-15 1-29 3-42 6z" fill="#facc15"/>
+  <path d="M338 334l-22 136h-34l14-142c15 1 29 3 42 6z" fill="#facc15"/>
+  <rect x="136" y="408" width="240" height="22" rx="8" fill="#facc15"/>
+
+  <!-- Collar & Neck -->
+  <rect x="226" y="294" width="60" height="44" rx="18" fill="#f1c27d"/>
+  <path d="M214 328l42 36 42-36" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Head / Face -->
+  <circle cx="256" cy="238" r="72" fill="#f6cfa0"/>
+  <!-- Ears -->
+  <circle cx="182" cy="240" r="14" fill="#f1c27d"/>
+  <circle cx="330" cy="240" r="14" fill="#f1c27d"/>
+  <!-- Eyes & Friendly Smile -->
+  <circle cx="232" cy="236" r="7" fill="#0f172a"/>
+  <circle cx="280" cy="236" r="7" fill="#0f172a"/>
+  <path d="M234 266c12 12 32 12 44 0" fill="none" stroke="#7c2d12" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Yellow Electrician Hard Hat (Casco) -->
+  <path d="M174 206c0-56 36-96 82-96s82 40 82 96H174z" fill="#facc15"/>
+  <!-- Hard Hat Center Ridge -->
+  <rect x="240" y="104" width="32" height="96" rx="14" fill="#eab308"/>
+  <!-- Hard Hat Brim -->
+  <rect x="156" y="194" width="200" height="24" rx="12" fill="#f59e0b"/>
+
+  <!-- Lightning Bolt Emblem on Hard Hat -->
+  <path d="M262 128l-24 32h16l-6 24 26-34h-16l4-22z" fill="#0f294a"/>
+
+  <!-- Floating Electric Bolt Badge (Bottom Right) -->
+  <circle cx="388" cy="382" r="54" fill="#ffffff" stroke="#0f294a" stroke-width="10"/>
+  <path d="M396 346l-30 40h20l-8 32 34-42h-20l4-30z" fill="#ea580c"/>
 </svg>
